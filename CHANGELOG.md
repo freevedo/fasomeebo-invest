@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.6.0 (2026-12-30)
+
+### Features
+
+- Add the overview with four charts and a filter
+  ([#7](https://github.com/freevedo/fasomeebo-invest/pull/7),
+  [`3a0835d`](https://github.com/freevedo/fasomeebo-invest/commit/3a0835d33f4cde6a8222576142a4a9d0a0ff6272))
+
+
 ## v0.5.0 (2026-12-30)
 
 ### Features
