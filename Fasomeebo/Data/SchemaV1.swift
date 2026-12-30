@@ -89,6 +89,8 @@ enum SchemaV1: VersionedSchema {
         var note: String?
         @Relationship(deleteRule: .cascade, inverse: \Attachment.transfer) var attachments: [Attachment]?
 
+        var method: TransferMethod? { methodRaw.map(TransferMethod.init(stored:)) }
+
         init() {}
     }
 
@@ -104,6 +106,8 @@ enum SchemaV1: VersionedSchema {
         var supplier: String?
         var note: String?
         @Relationship(deleteRule: .cascade, inverse: \Attachment.expense) var attachments: [Attachment]?
+
+        var category: ExpenseCategory { ExpenseCategory(stored: categoryRaw) }
 
         init() {}
     }

@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "fr",
   "strings" : {
+    "(aucun)" : {
+
+    },
+    "(aucune autre personne)" : {
+
+    },
     "%@ · %@ %@" : {
       "localizations" : {
         "fr" : {
@@ -37,6 +43,12 @@
     "%@ · Archivé(e)" : {
 
     },
+    "%@ (archivé(e))" : {
+
+    },
+    "%@ (archivé)" : {
+
+    },
     "%@ %@" : {
       "localizations" : {
         "fr" : {
@@ -47,10 +59,32 @@
         }
       }
     },
+    "%@, %@, %@. Cette action est définitive." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, %3$@. Cette action est définitive."
+          }
+        }
+      }
+    },
+    "À" : {
+
+    },
+    "À %@" : {
+
+    },
+    "Achat de terrain" : {
+
+    },
     "Afficher les archives" : {
 
     },
     "Ajouter" : {
+
+    },
+    "Ajoutez l’argent envoyé (transfert) ou dépensé pour un projet (dépense)." : {
 
     },
     "Ajoutez un terrain, un chantier, une plantation ou toute autre dépense à suivre." : {
@@ -68,10 +102,22 @@
     "Archivés" : {
 
     },
+    "Aucun" : {
+
+    },
     "Aucun projet" : {
 
     },
     "Aucun projet sélectionné" : {
+
+    },
+    "Aucun résultat pour « %@ »" : {
+
+    },
+    "Aucune opération" : {
+
+    },
+    "Aucune opération sélectionnée" : {
 
     },
     "Aucune personne sélectionnée" : {
@@ -86,6 +132,15 @@
     "Bientôt disponible" : {
 
     },
+    "Calculé : 1 € = 655,957 FCFA" : {
+
+    },
+    "Catégorie" : {
+
+    },
+    "Ce montant est trop élevé. Vérifiez les zéros." : {
+
+    },
     "Ce projet est archivé" : {
 
     },
@@ -98,13 +153,46 @@
     "Cette personne est archivée" : {
 
     },
+    "Choisir…" : {
+
+    },
+    "Choisissez la personne qui a payé." : {
+
+    },
+    "Choisissez un destinataire." : {
+
+    },
+    "Choisissez un expéditeur." : {
+
+    },
+    "Choisissez un projet." : {
+
+    },
     "Compte comme investissement" : {
 
     },
     "Construction" : {
 
     },
+    "Contribution" : {
+
+    },
+    "Date" : {
+
+    },
+    "Date inconnue" : {
+
+    },
+    "De" : {
+
+    },
     "Début" : {
+
+    },
+    "Démarches administratives" : {
+
+    },
+    "Dépense" : {
 
     },
     "Des transferts ou des dépenses y sont rattachés." : {
@@ -120,6 +208,9 @@
 
     },
     "Détails" : {
+
+    },
+    "Devise" : {
 
     },
     "Élevage" : {
@@ -140,10 +231,25 @@
     "Enregistrer" : {
 
     },
+    "Enregistrer ce transfert en double ?" : {
+
+    },
+    "Enregistrer cette dépense en double ?" : {
+
+    },
+    "Enregistrer quand même" : {
+
+    },
     "Entreprise" : {
 
     },
     "Épargne" : {
+
+    },
+    "Équipement" : {
+
+    },
+    "Espèces" : {
 
     },
     "Facultatif" : {
@@ -155,7 +261,19 @@
     "Fasomeebo" : {
       "shouldTranslate" : false
     },
+    "Fournisseur" : {
+
+    },
+    "Frais" : {
+
+    },
+    "Frais (%@)" : {
+
+    },
     "Gérant" : {
+
+    },
+    "Identique au montant envoyé" : {
 
     },
     "Il est masqué de la liste tant que les archives ne sont pas affichées." : {
@@ -173,7 +291,16 @@
     "Journal" : {
 
     },
+    "L’expéditeur et le destinataire doivent être différents." : {
+
+    },
     "L’opération a échoué" : {
+
+    },
+    "La date ne peut pas être dans le futur." : {
+
+    },
+    "Le montant reçu doit être supérieur à zéro." : {
 
     },
     "Le nom est obligatoire." : {
@@ -182,13 +309,34 @@
     "Le rôle du propriétaire ne peut pas être changé. Son nom, si." : {
 
     },
+    "Les frais ne peuvent pas être négatifs." : {
+
+    },
+    "Les frais sont payés en plus du montant." : {
+
+    },
     "Les personnes sont celles qui reçoivent ou dépensent l’argent : famille, gérant, employés." : {
 
     },
     "Lieu" : {
 
     },
+    "Main-d’œuvre" : {
+
+    },
+    "Matériaux" : {
+
+    },
+    "Mobile money" : {
+
+    },
+    "Modifié · calculé : %@" : {
+
+    },
     "Modifier" : {
+
+    },
+    "Modifier la dépense" : {
 
     },
     "Modifier la personne" : {
@@ -197,13 +345,34 @@
     "Modifier le projet" : {
 
     },
+    "Modifier le transfert" : {
+
+    },
     "Moi" : {
       "comment" : "Default name of the owner"
+    },
+    "Montant" : {
+
+    },
+    "Montant (FCFA)" : {
+
+    },
+    "Montant illisible. Exemple : 1 500,50" : {
+
+    },
+    "Montant illisible. Exemple : 350 000" : {
+
+    },
+    "Moyen" : {
+
     },
     "Nom" : {
 
     },
     "Non" : {
+
+    },
+    "Non précisé" : {
 
     },
     "Non renseigné" : {
@@ -215,7 +384,19 @@
     "Nouveau projet" : {
 
     },
+    "Nouveau projet…" : {
+
+    },
+    "Nouveau transfert" : {
+
+    },
+    "Nouvelle dépense" : {
+
+    },
     "Nouvelle personne" : {
+
+    },
+    "Nouvelle personne…" : {
 
     },
     "Obligatoire" : {
@@ -227,13 +408,28 @@
     "Oui" : {
 
     },
+    "Payé par" : {
+
+    },
     "Personnes" : {
 
     },
     "Plantation" : {
 
     },
+    "Plantes et animaux" : {
+
+    },
     "Prévu" : {
+
+    },
+    "Projet" : {
+
+    },
+    "Projet %@" : {
+
+    },
+    "Projet prévu" : {
 
     },
     "Projets" : {
@@ -242,10 +438,31 @@
     "Propriétaire" : {
 
     },
+    "Rechercher" : {
+
+    },
+    "Rechercher dans le journal" : {
+
+    },
+    "Reçu" : {
+
+    },
+    "Reçu (FCFA)" : {
+
+    },
     "Restaurer" : {
 
     },
+    "Rétablir" : {
+
+    },
     "Rôle" : {
+
+    },
+    "Saisissez un montant supérieur à zéro." : {
+
+    },
+    "Service de transfert" : {
 
     },
     "Soutien familial" : {
@@ -260,6 +477,12 @@
     "Supprimer « %@ » ?" : {
 
     },
+    "Supprimer ce transfert ?" : {
+
+    },
+    "Supprimer cette dépense ?" : {
+
+    },
     "Supprimer…" : {
 
     },
@@ -272,7 +495,39 @@
     "Terrain" : {
 
     },
+    "Transfert" : {
+
+    },
+    "Transport" : {
+
+    },
     "Type" : {
+
+    },
+    "Un transfert de %@ à %@ existe déjà à la date du %@." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Un transfert de %1$@ à %2$@ existe déjà à la date du %3$@."
+          }
+        }
+      }
+    },
+    "Une dépense de %@ payée par %@ existe déjà à la date du %@." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Une dépense de %1$@ payée par %2$@ existe déjà à la date du %3$@."
+          }
+        }
+      }
+    },
+    "Vérifiez l’orthographe ou lancez une nouvelle recherche." : {
+
+    },
+    "Virement bancaire" : {
 
     },
     "Vue d’ensemble" : {

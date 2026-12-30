@@ -77,3 +77,36 @@ extension ProjectStatus {
         }
     }
 }
+
+extension TransferMethod {
+    var label: String {
+        switch self {
+        case .bankTransfer: String(localized: "Virement bancaire")
+        case .mobileMoney: String(localized: "Mobile money")
+        case .moneyTransferService: String(localized: "Service de transfert")
+        case .cash: String(localized: "Espèces")
+        case .other: String(localized: "Autre")
+        }
+    }
+}
+
+extension ExpenseCategory {
+    var label: String {
+        switch self {
+        case .landPurchase: String(localized: "Achat de terrain")
+        case .materials: String(localized: "Matériaux")
+        case .labour: String(localized: "Main-d’œuvre")
+        case .equipment: String(localized: "Équipement")
+        case .plantsAndAnimals: String(localized: "Plantes et animaux")
+        case .paperwork: String(localized: "Démarches administratives")
+        case .transport: String(localized: "Transport")
+        case .contribution: String(localized: "Contribution")
+        case .other: String(localized: "Autre")
+        }
+    }
+}
+
+/// A stored day in full, such as "12 mars 2025".
+func longDate(_ day: Int) -> String {
+    Day(rawValue: day)?.date.formatted(date: .long, time: .omitted) ?? String(localized: "Non renseigné")
+}

@@ -150,19 +150,14 @@ struct EmptyListView: View {
     }
 }
 
-/// A sheet with a required name. A blank name is refused on saving, never while typing.
-struct RecordSheet<Fields: View>: View {
+/// The title, form and buttons of every sheet. Return confirms, Escape cancels.
+struct SheetFrame<Fields: View>: View {
     let title: LocalizedStringKey
     let isNew: Bool
-    /// Returns the saved record.
-    let save: () throws -> Record
-    let state: AppState
-    /// Receives the number of times a blank name was refused, for `NameField`.
-    @ViewBuilder let fields: (_ refusals: Int) -> Fields
-
+    let failure: String?
+    let confirm: () -> Void
+    @ViewBuilder let fields: Fields
     @Environment(\.dismiss) private var dismiss
-    @State private var refusals = 0
-    @State private var failure: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -171,10 +166,8 @@ struct RecordSheet<Fields: View>: View {
                 .padding([.horizontal, .top], 20)
                 .accessibilityAddTraits(.isHeader)
             Form {
-                fields(refusals)
-                if let failure {
-                    Label(failure, systemImage: "exclamationmark.circle").foregroundStyle(.red)
-                }
+                fields
+                if let failure { ErrorLabel(message: failure) }
             }
             .formStyle(.grouped)
             .fixedSize(horizontal: false, vertical: true)
@@ -189,16 +182,58 @@ struct RecordSheet<Fields: View>: View {
             }
         }
     }
+}
+
+/// A sheet with a required name. A blank name is refused on saving, never while typing.
+struct RecordSheet<Fields: View>: View {
+    let title: LocalizedStringKey
+    let isNew: Bool
+    /// Returns the saved record.
+    let save: () throws -> Record
+    let onCreate: (Record) -> Void
+    /// Receives the number of times a blank name was refused, for `NameField`.
+    @ViewBuilder let fields: (_ refusals: Int) -> Fields
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var refusals = 0
+    @State private var failure: String?
+
+    var body: some View {
+        SheetFrame(title: title, isNew: isNew, failure: failure, confirm: confirm) { fields(refusals) }
+    }
 
     private func confirm() {
         do {
             let record = try save()
-            if isNew { state.select(record) }
+            if isNew { onCreate(record) }
             dismiss()
         } catch let error as ValidationError where error.issues == [.missingName] {
             refusals += 1
         } catch {
             failure = error.localizedDescription
+        }
+    }
+}
+
+struct ErrorLabel: View {
+    let message: String
+
+    var body: some View {
+        Label(message, systemImage: "exclamationmark.circle")
+            .font(.callout)
+            .foregroundStyle(.red)
+    }
+}
+
+/// A field with its error underneath.
+struct FieldRow<Content: View>: View {
+    let error: String?
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            content
+            if let error { ErrorLabel(message: error) }
         }
     }
 }
@@ -213,14 +248,9 @@ struct NameField: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading) {
+        FieldRow(error: isRefused ? String(localized: "Le nom est obligatoire.") : nil) {
             TextField("Nom", text: $name, prompt: Text("Obligatoire"))
                 .focused($isFocused)
-            if isRefused {
-                Label("Le nom est obligatoire.", systemImage: "exclamationmark.circle")
-                    .font(.callout)
-                    .foregroundStyle(.red)
-            }
         }
         .onAppear { isFocused = true }
         .onChange(of: refusals) {
@@ -251,9 +281,21 @@ private struct DeleteAlerts: ViewModifier {
             } message: { record in
                 Text(message(record))
             }
+            .alert(
+                entryTitle, isPresented: isPresented($state.deletingEntry), presenting: state.deletingEntry
+            ) { entry in
+                Button("Supprimer", role: .destructive) { state.delete(entry) }
+                Button("Annuler", role: .cancel) {}
+            } message: { entry in
+                Text("\(entry.title), \(AmountText.full(Money(minor: entry.amountXOF, currency: .xof))), \(longDate(entry.day)). Cette action est définitive.")
+            }
             .alert("L’opération a échoué", isPresented: isPresented($state.failure), presenting: state.failure) { _ in
                 Button("OK") {}
             } message: { Text($0) }
+    }
+
+    private var entryTitle: LocalizedStringKey {
+        if case .expense = state.deletingEntry { "Supprimer cette dépense\u{00A0}?" } else { "Supprimer ce transfert\u{00A0}?" }
     }
 
     private var title: String {

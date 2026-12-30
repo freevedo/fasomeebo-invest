@@ -88,13 +88,16 @@ struct PersonDetail: View {
 struct PersonSheet: View {
     let state: AppState
     let person: Person?
+    /// Called with a new person, which is otherwise selected in its list.
+    let onCreate: ((Record) -> Void)?
     @State private var name: String
     @State private var role: PersonRole
     @State private var phone: String
     @State private var note: String
 
-    init(state: AppState, person: Person?) {
+    init(state: AppState, person: Person?, onCreate: ((Record) -> Void)? = nil) {
         self.state = state
+        self.onCreate = onCreate
         self.person = person
         _name = State(initialValue: person?.name ?? "")
         _role = State(initialValue: person?.role ?? .other)
@@ -107,7 +110,7 @@ struct PersonSheet: View {
     var body: some View {
         RecordSheet(
             title: person == nil ? "Nouvelle personne" : "Modifier la personne", isNew: person == nil,
-            save: save, state: state
+            save: save, onCreate: onCreate ?? { state.select($0) }
         ) { refusals in
             Section {
                 NameField(name: $name, refusals: refusals)
