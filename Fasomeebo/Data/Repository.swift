@@ -67,8 +67,8 @@ struct Repository {
     func addPerson(name: String, role: PersonRole, phone: String? = nil, note: String? = nil) throws -> Person {
         guard role != .owner else { throw RepositoryError.ownerIsFixed }
         let person = Person(name: try checked(name), role: role)
-        person.phone = phone
-        person.note = note
+        person.phone = filled(phone)
+        person.note = filled(note)
         try write { context.insert(person) }
         return person
     }
@@ -79,8 +79,8 @@ struct Repository {
         try write {
             person.name = name
             person.role = role
-            person.phone = phone
-            person.note = note
+            person.phone = filled(phone)
+            person.note = filled(note)
             person.updatedAt = .now
         }
     }
@@ -95,8 +95,7 @@ struct Repository {
 
     func delete(_ person: Person) throws {
         guard person.role != .owner else { throw RepositoryError.ownerIsFixed }
-        guard (person.sentTransfers ?? []).isEmpty, (person.receivedTransfers ?? []).isEmpty,
-              (person.expenses ?? []).isEmpty else { throw RepositoryError.hasEntries }
+        guard !person.hasEntries else { throw RepositoryError.hasEntries }
         try write { context.delete(person) }
     }
 
@@ -110,8 +109,8 @@ struct Repository {
         let project = Project(name: try checked(name), kind: kind, startDay: startDay)
         project.status = status
         project.isInvestment = isInvestment
-        project.location = location
-        project.details = details
+        project.location = filled(location)
+        project.details = filled(details)
         try write { context.insert(project) }
         return project
     }
@@ -127,8 +126,8 @@ struct Repository {
             project.status = status
             project.startDay = startDay.rawValue
             project.isInvestment = isInvestment
-            project.location = location
-            project.details = details
+            project.location = filled(location)
+            project.details = filled(details)
             project.updatedAt = .now
         }
     }
@@ -141,9 +140,7 @@ struct Repository {
     }
 
     func delete(_ project: Project) throws {
-        guard (project.expenses ?? []).isEmpty, (project.intendedTransfers ?? []).isEmpty else {
-            throw RepositoryError.hasEntries
-        }
+        guard !project.hasEntries else { throw RepositoryError.hasEntries }
         try write { context.delete(project) }
     }
 
@@ -231,6 +228,22 @@ struct Repository {
         try check(trimmed.isEmpty ? [.missingName] : [])
         return trimmed
     }
+
+    /// An optional text left blank is stored as nil.
+    private func filled(_ text: String?) -> String? {
+        let trimmed = text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return trimmed.isEmpty ? nil : trimmed
+    }
+}
+
+extension Person {
+    var hasEntries: Bool {
+        !(sentTransfers ?? []).isEmpty || !(receivedTransfers ?? []).isEmpty || !(expenses ?? []).isEmpty
+    }
+}
+
+extension Project {
+    var hasEntries: Bool { !(expenses ?? []).isEmpty || !(intendedTransfers ?? []).isEmpty }
 }
 
 /// A stored day or currency the app cannot read: reported, never guessed, because a guess

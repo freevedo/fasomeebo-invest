@@ -1,17 +1,282 @@
 {
   "sourceLanguage" : "fr",
   "strings" : {
+    "%@ · %@ %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ %3$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ Archivé" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ Archivé"
+          }
+        }
+      }
+    },
+    "%@ · %@ Archivé(e)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ Archivé(e)"
+          }
+        }
+      }
+    },
+    "%@ · Archivé" : {
+
+    },
+    "%@ · Archivé(e)" : {
+
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "Afficher les archives" : {
+
+    },
+    "Ajouter" : {
+
+    },
+    "Ajoutez un terrain, un chantier, une plantation ou toute autre dépense à suivre." : {
+
+    },
+    "Ajoutez une première personne" : {
+
+    },
+    "Annuler" : {
+
+    },
+    "Archiver" : {
+
+    },
+    "Archivés" : {
+
+    },
+    "Aucun projet" : {
+
+    },
+    "Aucun projet sélectionné" : {
+
+    },
+    "Aucune personne sélectionnée" : {
+
+    },
+    "Autre" : {
+
+    },
+    "Autres actions" : {
+
+    },
+    "Bientôt disponible" : {
+
+    },
+    "Ce projet est archivé" : {
+
+    },
+    "Cet écran arrive dans une prochaine version." : {
+
+    },
+    "Cette action est définitive." : {
+
+    },
+    "Cette personne est archivée" : {
+
+    },
+    "Compte comme investissement" : {
+
+    },
+    "Construction" : {
+
+    },
+    "Début" : {
+
+    },
+    "Des transferts ou des dépenses y sont rattachés." : {
+
+    },
+    "Des transferts ou des dépenses y sont rattachés. Vous pouvez archiver ce projet : il sera masqué et ses opérations seront conservées." : {
+
+    },
+    "Des transferts ou des dépenses y sont rattachés. Vous pouvez archiver cette personne : elle sera masquée et ses opérations seront conservées." : {
+
+    },
+    "Désactivez pour le soutien familial : le projet reste dans la liste, mais n’entre pas dans le total investi." : {
+
+    },
+    "Détails" : {
+
+    },
+    "Élevage" : {
+
+    },
+    "Elle est masquée de la liste tant que les archives ne sont pas affichées." : {
+
+    },
+    "Employé(e)" : {
+
+    },
+    "En cours" : {
+
+    },
+    "En pause" : {
+
+    },
+    "Enregistrer" : {
+
+    },
+    "Entreprise" : {
+
+    },
+    "Épargne" : {
+
+    },
+    "Facultatif" : {
+
+    },
+    "Famille" : {
+
+    },
     "Fasomeebo" : {
       "shouldTranslate" : false
+    },
+    "Gérant" : {
+
+    },
+    "Il est masqué de la liste tant que les archives ne sont pas affichées." : {
+
     },
     "Impossible d’ouvrir la base de données" : {
 
     },
-    "Les écrans de saisie arrivent dans une prochaine version." : {
+    "Impossible de supprimer « %@ »" : {
+
+    },
+    "Investissements" : {
+
+    },
+    "Journal" : {
+
+    },
+    "L’opération a échoué" : {
+
+    },
+    "Le nom est obligatoire." : {
+
+    },
+    "Le rôle du propriétaire ne peut pas être changé. Son nom, si." : {
+
+    },
+    "Les personnes sont celles qui reçoivent ou dépensent l’argent : famille, gérant, employés." : {
+
+    },
+    "Lieu" : {
+
+    },
+    "Modifier" : {
+
+    },
+    "Modifier la personne" : {
+
+    },
+    "Modifier le projet" : {
 
     },
     "Moi" : {
       "comment" : "Default name of the owner"
+    },
+    "Nom" : {
+
+    },
+    "Non" : {
+
+    },
+    "Non renseigné" : {
+
+    },
+    "Note" : {
+
+    },
+    "Nouveau projet" : {
+
+    },
+    "Nouvelle personne" : {
+
+    },
+    "Obligatoire" : {
+
+    },
+    "OK" : {
+
+    },
+    "Oui" : {
+
+    },
+    "Personnes" : {
+
+    },
+    "Plantation" : {
+
+    },
+    "Prévu" : {
+
+    },
+    "Projets" : {
+
+    },
+    "Propriétaire" : {
+
+    },
+    "Restaurer" : {
+
+    },
+    "Rôle" : {
+
+    },
+    "Soutien familial" : {
+
+    },
+    "Statut" : {
+
+    },
+    "Supprimer" : {
+
+    },
+    "Supprimer « %@ » ?" : {
+
+    },
+    "Supprimer…" : {
+
+    },
+    "Téléphone" : {
+
+    },
+    "Terminé" : {
+
+    },
+    "Terrain" : {
+
+    },
+    "Type" : {
+
+    },
+    "Vue d’ensemble" : {
+
     }
   },
   "version" : "1.0"
