@@ -39,6 +39,8 @@ enum Record: Hashable {
 enum Sheet: Hashable, Identifiable {
     case newProject, newPerson
     case edit(Record)
+    case newTransfer, newExpense
+    case editEntry(JournalEntry)
 
     var id: Self { self }
 }
@@ -52,10 +54,17 @@ final class AppState {
     var destination: Destination? = .projects
     var project: Project?
     var person: Person?
+    var entry: JournalEntry?
     var sheet: Sheet?
     /// The record whose deletion was asked for, until the alert is answered.
     var deleting: Record?
+    var deletingEntry: JournalEntry?
     var failure: String?
+    var isSearching = false
+    /// Filters the journal. An entry it hides is deselected.
+    var search = "" {
+        didSet { if entry?.matches(search) == false { entry = nil } }
+    }
     var showsArchived = false {
         didSet { if !showsArchived { deselectArchived() } }
     }
@@ -77,6 +86,12 @@ final class AppState {
         }
     }
 
+    func select(_ entry: JournalEntry) {
+        destination = .journal
+        if !entry.matches(search) { search = "" }
+        self.entry = entry
+    }
+
     func setArchived(_ isArchived: Bool, _ record: Record) {
         attempt {
             switch record {
@@ -88,7 +103,8 @@ final class AppState {
     }
 
     func delete(_ record: Record) {
-        // Deselected first: a view must not read a deleted model.
+        // Let go of it first: a view must not read a deleted model.
+        deleting = nil
         switch record {
         case .project(let project):
             if self.project == project { self.project = nil }
@@ -96,6 +112,17 @@ final class AppState {
         case .person(let person):
             if self.person == person { self.person = nil }
             attempt { try repository.delete(person) }
+        }
+    }
+
+    func delete(_ entry: JournalEntry) {
+        deletingEntry = nil
+        if self.entry == entry { self.entry = nil }
+        attempt {
+            switch entry {
+            case .transfer(let transfer): try repository.delete(transfer)
+            case .expense(let expense): try repository.delete(expense)
+            }
         }
     }
 

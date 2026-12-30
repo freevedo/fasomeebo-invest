@@ -70,7 +70,7 @@ struct ProjectDetail: View {
                     LabeledContent("Statut") {
                         Text("\(Image(systemName: project.status.symbol)) \(project.status.label)")
                     }
-                    LabeledContent("Début", value: startDay(project))
+                    LabeledContent("Début", value: longDate(project.startDay))
                     LabeledContent("Lieu", value: project.location ?? String(localized: "Non renseigné"))
                     LabeledContent("Compte comme investissement") { Text(project.isInvestment ? "Oui" : "Non") }
                 }
@@ -88,16 +88,13 @@ struct ProjectDetail: View {
             ContentUnavailableView("Aucun projet sélectionné", systemImage: "folder")
         }
     }
-
-    private func startDay(_ project: Project) -> String {
-        Day(rawValue: project.startDay)?.date.formatted(date: .long, time: .omitted)
-            ?? String(localized: "Non renseigné")
-    }
 }
 
 struct ProjectSheet: View {
     let state: AppState
     let project: Project?
+    /// Called with a new project, which is otherwise selected in its list.
+    let onCreate: ((Record) -> Void)?
     @State private var name: String
     @State private var kind: ProjectKind
     @State private var status: ProjectStatus
@@ -106,8 +103,9 @@ struct ProjectSheet: View {
     @State private var location: String
     @State private var details: String
 
-    init(state: AppState, project: Project?) {
+    init(state: AppState, project: Project?, onCreate: ((Record) -> Void)? = nil) {
         self.state = state
+        self.onCreate = onCreate
         self.project = project
         _name = State(initialValue: project?.name ?? "")
         _kind = State(initialValue: project?.kind ?? .other)
@@ -121,7 +119,7 @@ struct ProjectSheet: View {
     var body: some View {
         RecordSheet(
             title: project == nil ? "Nouveau projet" : "Modifier le projet", isNew: project == nil,
-            save: save, state: state
+            save: save, onCreate: onCreate ?? { state.select($0) }
         ) { refusals in
             Section {
                 NameField(name: $name, refusals: refusals)

@@ -27,7 +27,7 @@ struct FasomeeboApp: App {
                     description: Text(error.localizedDescription))
             }
         }
-        .defaultSize(width: 1040, height: 640)
+        .defaultSize(width: 1120, height: 640)
         .commands {
             if case .success(let state) = state { AppCommands(state: state) }
         }
@@ -38,12 +38,29 @@ private struct AppCommands: Commands {
     @Bindable var state: AppState
 
     var body: some Commands {
-        // ⌘N and ⌘T are kept for the expense and the transfer.
         CommandGroup(replacing: .newItem) {
-            Button("Nouveau projet") { state.sheet = .newProject }
-                .keyboardShortcut("n", modifiers: [.command, .shift])
-            Button("Nouvelle personne") { state.sheet = .newPerson }
-                .keyboardShortcut("n", modifiers: [.command, .option])
+            Group {
+                Button("Nouvelle dépense") { state.sheet = .newExpense }
+                    .keyboardShortcut("n")
+                Button("Nouveau transfert") { state.sheet = .newTransfer }
+                    .keyboardShortcut("t")
+                Divider()
+                Button("Nouveau projet") { state.sheet = .newProject }
+                    .keyboardShortcut("n", modifiers: [.command, .shift])
+                Button("Nouvelle personne") { state.sheet = .newPerson }
+                    .keyboardShortcut("n", modifiers: [.command, .option])
+            }
+            // Another sheet would replace the open one and lose what was typed.
+            .disabled(state.sheet != nil)
+        }
+        CommandGroup(after: .pasteboard) {
+            Divider()
+            Button("Rechercher dans le journal") {
+                state.destination = .journal
+                state.isSearching = true
+            }
+            .keyboardShortcut("f")
+            .disabled(state.sheet != nil)
         }
         CommandGroup(before: .sidebar) {
             Toggle("Afficher les archives", isOn: $state.showsArchived)

@@ -149,10 +149,7 @@ struct Repository {
     /// Adds a transfer, or updates `transfer` when given.
     @discardableResult
     func save(_ fields: TransferFields, to transfer: Transfer? = nil, today: Day = Day(.now)) throws -> Transfer {
-        let entry = TransferEntry(
-            id: transfer?.id ?? UUID(), day: fields.day, senderID: fields.sender?.id, recipientID: fields.recipient?.id,
-            amount: fields.amount, feeMinor: fields.feeMinor ?? 0, receivedXOF: fields.receivedXOF)
-        try check(Validation.issues(in: entry, today: today))
+        try check(Validation.issues(in: TransferEntry(fields, id: transfer?.id ?? UUID()), today: today))
         let target = transfer ?? Transfer()
         try write {
             if transfer == nil { context.insert(target) }
@@ -165,7 +162,7 @@ struct Repository {
             target.feeMinor = fields.feeMinor
             target.methodRaw = fields.method?.rawValue
             target.intendedProject = fields.intendedProject
-            target.note = fields.note
+            target.note = filled(fields.note)
             target.updatedAt = .now
         }
         return target
@@ -174,10 +171,7 @@ struct Repository {
     /// Adds an expense, or updates `expense` when given.
     @discardableResult
     func save(_ fields: ExpenseFields, to expense: Expense? = nil, today: Day = Day(.now)) throws -> Expense {
-        let entry = ExpenseEntry(
-            id: expense?.id ?? UUID(), day: fields.day, amountXOF: fields.amountXOF, projectID: fields.project?.id,
-            payerID: fields.payer?.id, isInvestment: fields.project?.isInvestment ?? false)
-        try check(Validation.issues(in: entry, today: today))
+        try check(Validation.issues(in: ExpenseEntry(fields, id: expense?.id ?? UUID()), today: today))
         let target = expense ?? Expense()
         try write {
             if expense == nil { context.insert(target) }
@@ -186,8 +180,8 @@ struct Repository {
             target.project = fields.project
             target.payer = fields.payer
             target.categoryRaw = fields.category.rawValue
-            target.supplier = fields.supplier
-            target.note = fields.note
+            target.supplier = filled(fields.supplier)
+            target.note = filled(fields.note)
             target.updatedAt = .now
         }
         return target
@@ -198,6 +192,41 @@ struct Repository {
 
     /// Attachments go with it.
     func delete(_ expense: Expense) throws { try write { context.delete(expense) } }
+
+    /// The transfer entered last, whose people and currency a new one repeats.
+    func lastTransfer() throws -> Transfer? {
+        var latest = FetchDescriptor<Transfer>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        latest.fetchLimit = 1
+        return try context.fetch(latest).first
+    }
+
+    /// The expense entered last, whose project and payer a new one repeats.
+    func lastExpense() throws -> Expense? {
+        var latest = FetchDescriptor<Expense>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        latest.fetchLimit = 1
+        return try context.fetch(latest).first
+    }
+
+    /// Whether to ask before saving. An edit that leaves day, amount and person alone is never questioned.
+    func isLikelyDuplicate(_ fields: TransferFields, editing transfer: Transfer? = nil) throws -> Bool {
+        let entry = TransferEntry(fields, id: transfer?.id ?? UUID())
+        if let stored = transfer.flatMap({ try? TransferEntry($0) }), stored.day == entry.day,
+           stored.amount == entry.amount, stored.recipientID == entry.recipientID { return false }
+        let day = fields.day.rawValue
+        let sameDay = try context.fetch(FetchDescriptor<Transfer>(predicate: #Predicate { $0.day == day }))
+        // An unreadable entry cannot be compared, and must not block new ones.
+        return Validation.isLikelyDuplicate(entry, among: sameDay.compactMap { try? TransferEntry($0) })
+    }
+
+    /// Whether to ask before saving. An edit that leaves day, amount and person alone is never questioned.
+    func isLikelyDuplicate(_ fields: ExpenseFields, editing expense: Expense? = nil) throws -> Bool {
+        let entry = ExpenseEntry(fields, id: expense?.id ?? UUID())
+        if let stored = expense.flatMap({ try? ExpenseEntry($0) }), stored.day == entry.day,
+           stored.amountXOF == entry.amountXOF, stored.payerID == entry.payerID { return false }
+        let day = fields.day.rawValue
+        let sameDay = try context.fetch(FetchDescriptor<Expense>(predicate: #Predicate { $0.day == day }))
+        return Validation.isLikelyDuplicate(entry, among: sameDay.compactMap { try? ExpenseEntry($0) })
+    }
 
     // MARK: Domain view of the data
 
@@ -251,6 +280,12 @@ extension Project {
 struct UnreadableEntry: Error { var id: UUID }
 
 extension TransferEntry {
+    init(_ fields: TransferFields, id: UUID) {
+        self.init(
+            id: id, day: fields.day, senderID: fields.sender?.id, recipientID: fields.recipient?.id,
+            amount: fields.amount, feeMinor: fields.feeMinor ?? 0, receivedXOF: fields.receivedXOF)
+    }
+
     init(_ transfer: Transfer) throws {
         guard let day = Day(rawValue: transfer.day), let currency = Currency(rawValue: transfer.currencyRaw) else {
             throw UnreadableEntry(id: transfer.id)
@@ -263,6 +298,12 @@ extension TransferEntry {
 }
 
 extension ExpenseEntry {
+    init(_ fields: ExpenseFields, id: UUID) {
+        self.init(
+            id: id, day: fields.day, amountXOF: fields.amountXOF, projectID: fields.project?.id,
+            payerID: fields.payer?.id, isInvestment: fields.project?.isInvestment ?? false)
+    }
+
     init(_ expense: Expense) throws {
         guard let day = Day(rawValue: expense.day) else { throw UnreadableEntry(id: expense.id) }
         self.init(
