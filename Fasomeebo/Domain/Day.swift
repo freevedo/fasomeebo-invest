@@ -24,6 +24,9 @@ struct Day: Hashable, Comparable {
         return Self.calendar(.current).date(from: parts)!
     }
 
+    /// "2027-01-15"
+    var iso: String { String(format: "%04d-%02d-%02d", rawValue / 10_000, rawValue / 100 % 100, rawValue % 100) }
+
     static func < (lhs: Day, rhs: Day) -> Bool { lhs.rawValue < rhs.rawValue }
 
     /// Always Gregorian, whatever calendar the Mac is set to.

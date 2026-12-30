@@ -10,7 +10,9 @@ struct FasomeeboApp: App {
             // Unit tests are hosted by the app and UI tests launch it: they must never open the real database.
             let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
                 || ProcessInfo.processInfo.arguments.contains("--in-memory")
-            return try AppState(isTesting ? Store.inMemory() : Store.onDisk())
+            let state = try AppState(isTesting ? Store.inMemory() : Store.onDisk())
+            if !isTesting { state.backup.start() }
+            return state
         }
     }
 
@@ -31,6 +33,9 @@ struct FasomeeboApp: App {
         .defaultSize(width: 1120, height: 640)
         .commands {
             if case .success(let state) = state { AppCommands(state: state) }
+        }
+        Settings {
+            if case .success(let state) = state { SettingsView(backup: state.backup) }
         }
     }
 }

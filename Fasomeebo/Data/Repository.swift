@@ -238,6 +238,23 @@ struct Repository {
         try context.fetch(FetchDescriptor<Expense>()).map(ExpenseEntry.init)
     }
 
+    // MARK: Backup
+
+    func backupContent() throws -> BackupContent {
+        BackupContent(
+            people: try context.fetch(FetchDescriptor<Person>(sortBy: [SortDescriptor(\.createdAt)])).map { .init($0) },
+            projects: try context.fetch(FetchDescriptor<Project>(sortBy: [SortDescriptor(\.createdAt)])).map { .init($0) },
+            transfers: try context.fetch(
+                FetchDescriptor<Transfer>(sortBy: [SortDescriptor(\.day), SortDescriptor(\.createdAt)])).map { .init($0) },
+            expenses: try context.fetch(
+                FetchDescriptor<Expense>(sortBy: [SortDescriptor(\.day), SortDescriptor(\.createdAt)])).map { .init($0) },
+            attachments: try attachments().map { .init($0) })
+    }
+
+    func attachments() throws -> [Attachment] {
+        try context.fetch(FetchDescriptor<Attachment>(sortBy: [SortDescriptor(\.createdAt)]))
+    }
+
     // MARK: Helpers
 
     private func write(_ change: () -> Void) throws {
