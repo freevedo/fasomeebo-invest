@@ -51,6 +51,7 @@ struct ProjectList: View {
 struct ProjectDetail: View {
     let state: AppState
     @Query private var projects: [Project]
+    @Query private var expenses: [Expense]
 
     var body: some View {
         content.toolbar { DetailToolbar(state: state, record: state.project.map(Record.project)) }
@@ -65,6 +66,17 @@ struct ProjectDetail: View {
                 ArchivedSection(
                     state: state, record: .project(project), title: "Ce projet est archivé",
                     footer: "Il est masqué de la liste tant que les archives ne sont pas affichées.")
+                Section {
+                    if let spent = Balances.spent(on: project, expenses) {
+                        // Family support is never called invested.
+                        LabeledContent(project.isInvestment ? "Total investi" : "Total dépensé") {
+                            Text(AmountText.full(Money(minor: spent, currency: .xof))).foregroundStyle(.primary)
+                        }
+                        .bold()
+                    } else {
+                        UnreadableTotal()
+                    }
+                }
                 Section {
                     LabeledContent("Type", value: project.kind.label)
                     LabeledContent("Statut") {

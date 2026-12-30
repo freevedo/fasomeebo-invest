@@ -14,22 +14,32 @@
 			remoteGlobalIDString = FA0000000000000000000010;
 			remoteInfo = Fasomeebo;
 		};
+		FA0000000000000000000042 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA0000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = FA0000000000000000000010;
+			remoteInfo = Fasomeebo;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		FA0000000000000000000005 /* Fasomeebo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fasomeebo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA0000000000000000000006 /* FasomeeboTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FasomeeboTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA0000000000000000000007 /* Fasomeebo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Fasomeebo.entitlements; sourceTree = "<group>"; };
+		FA0000000000000000000050 /* FasomeeboUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FasomeeboUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FA0000000000000000000008 /* Fasomeebo */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Fasomeebo; sourceTree = "<group>"; };
 		FA0000000000000000000009 /* FasomeeboTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FasomeeboTests; sourceTree = "<group>"; };
+		FA0000000000000000000051 /* FasomeeboUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FasomeeboUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		FA0000000000000000000012 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		FA0000000000000000000022 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		FA0000000000000000000062 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -39,6 +49,7 @@
 				FA0000000000000000000007,
 				FA0000000000000000000008,
 				FA0000000000000000000009,
+				FA0000000000000000000051,
 				FA0000000000000000000003,
 			);
 			sourceTree = "<group>";
@@ -48,6 +59,7 @@
 			children = (
 				FA0000000000000000000005,
 				FA0000000000000000000006,
+				FA0000000000000000000050,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -93,6 +105,26 @@
 			productReference = FA0000000000000000000006;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		FA0000000000000000000060 /* FasomeeboUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA0000000000000000000064;
+			buildPhases = (
+				FA0000000000000000000061,
+				FA0000000000000000000062,
+				FA0000000000000000000063,
+			);
+			buildRules = ();
+			dependencies = (
+				FA0000000000000000000043,
+			);
+			fileSystemSynchronizedGroups = (
+				FA0000000000000000000051,
+			);
+			name = FasomeeboUITests;
+			productName = FasomeeboUITests;
+			productReference = FA0000000000000000000050;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -103,6 +135,9 @@
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					FA0000000000000000000020 = {
+						TestTargetID = FA0000000000000000000010;
+					};
+					FA0000000000000000000060 = {
 						TestTargetID = FA0000000000000000000010;
 					};
 				};
@@ -122,6 +157,7 @@
 			targets = (
 				FA0000000000000000000010,
 				FA0000000000000000000020,
+				FA0000000000000000000060,
 			);
 		};
 /* End PBXProject section */
@@ -129,11 +165,13 @@
 /* Begin PBXResourcesBuildPhase section */
 		FA0000000000000000000013 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		FA0000000000000000000023 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		FA0000000000000000000063 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		FA0000000000000000000011 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		FA0000000000000000000021 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		FA0000000000000000000061 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -141,6 +179,11 @@
 			isa = PBXTargetDependency;
 			target = FA0000000000000000000010;
 			targetProxy = FA0000000000000000000040;
+		};
+		FA0000000000000000000043 = {
+			isa = PBXTargetDependency;
+			target = FA0000000000000000000010;
+			targetProxy = FA0000000000000000000042;
 		};
 /* End PBXTargetDependency section */
 
@@ -224,12 +267,33 @@
 			};
 			name = Release;
 		};
+		FA0000000000000000000065 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freevedo.fasomeeboUITests;
+				PRODUCT_NAME = FasomeeboUITests;
+				TEST_TARGET_NAME = Fasomeebo;
+			};
+			name = Debug;
+		};
+		FA0000000000000000000066 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freevedo.fasomeeboUITests;
+				PRODUCT_NAME = FasomeeboUITests;
+				TEST_TARGET_NAME = Fasomeebo;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
 		FA0000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000031, FA0000000000000000000032); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		FA0000000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000015, FA0000000000000000000016); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 		FA0000000000000000000024 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000025, FA0000000000000000000026); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		FA0000000000000000000064 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000065, FA0000000000000000000066); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 	};
 	rootObject = FA0000000000000000000001;

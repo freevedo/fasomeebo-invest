@@ -104,6 +104,13 @@ struct DetailHeader: View {
     }
 }
 
+/// In place of a total that an unreadable entry would make wrong.
+struct UnreadableTotal: View {
+    var body: some View {
+        Label("Total indisponible\u{00A0}: une opération du journal est illisible.", systemImage: "exclamationmark.triangle")
+    }
+}
+
 struct ArchivedSection: View {
     let state: AppState
     let record: Record

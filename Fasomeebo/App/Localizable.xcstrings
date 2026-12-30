@@ -195,6 +195,9 @@
     "Dépense" : {
 
     },
+    "Dépensé" : {
+
+    },
     "Des transferts ou des dépenses y sont rattachés." : {
 
     },
@@ -210,6 +213,9 @@
     "Détails" : {
 
     },
+    "Détient" : {
+
+    },
     "Devise" : {
 
     },
@@ -217,6 +223,9 @@
 
     },
     "Elle est masquée de la liste tant que les archives ne sont pas affichées." : {
+
+    },
+    "Elle reste dans la liste tant que son solde n’est pas à zéro." : {
 
     },
     "Employé(e)" : {
@@ -495,7 +504,19 @@
     "Terrain" : {
 
     },
+    "Total dépensé" : {
+
+    },
+    "Total indisponible : une opération du journal est illisible." : {
+
+    },
+    "Total investi" : {
+
+    },
     "Transfert" : {
+
+    },
+    "Transmis, frais compris" : {
 
     },
     "Transport" : {
@@ -528,6 +549,9 @@
 
     },
     "Virement bancaire" : {
+
+    },
+    "Vous lui devez" : {
 
     },
     "Vue d’ensemble" : {
