@@ -28,7 +28,7 @@ final class BackupTests {
             receivedXOF: 984_000, feeMinor: 490, method: .mobileMoney, intendedProject: project, note: "a\r\nb"))
         let expense = try repository.save(ExpenseFields(
             day: day, amountXOF: 350_000, project: project, payer: manager, category: .labour, supplier: "Dit \"Le Bon\""))
-        let receipt = Attachment(fileName: "reçu.pdf", mimeType: "application/pdf", data: Data([1, 2, 3]), sha256: "x")
+        let receipt = Attachment(fileName: "reçu.pdf", mimeType: "application/pdf", data: Data([1, 2, 3]), sha256: Attachment.sha256(of: Data([1, 2, 3])))
         container.mainContext.insert(receipt)
         receipt.expense = expense
         try container.mainContext.save()

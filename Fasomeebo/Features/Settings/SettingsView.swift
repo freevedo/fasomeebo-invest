@@ -3,7 +3,11 @@ import SwiftUI
 
 struct SettingsView: View {
     let backup: Backup
+    let repository: Repository
     @State private var exportFailure: String?
+    @State private var restoreFailure: String?
+    @State private var restoring: CheckedBackup?
+    @State private var restored: String?
 
     var body: some View {
         Form {
@@ -44,10 +48,52 @@ struct SettingsView: View {
                 Text("Écrit la même copie dans le dossier de votre choix, avec des tableaux CSV pour Excel ou Numbers.")
                     .foregroundStyle(.secondary)
             }
+            Section {
+                Button("Restaurer une sauvegarde…") { chooseBackup() }
+                if let restoreFailure { ErrorLabel(message: restoreFailure) }
+                if let restored {
+                    Label("«\u{00A0}\(restored)\u{00A0}» a été restaurée.", systemImage: "checkmark.circle")
+                }
+            } header: {
+                Text("Restauration")
+            } footer: {
+                Text("Possible seulement dans une app vide, sans projet, sans écriture et sans autre personne que vous. Le nombre d’éléments trouvés est affiché avant la restauration.")
+                    .foregroundStyle(.secondary)
+            }
         }
         .formStyle(.grouped)
+        .alert(
+            "Restaurer «\u{00A0}\(restoring?.name ?? "")\u{00A0}»\u{00A0}?",
+            isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }), presenting: restoring
+        ) { found in
+            Button("Restaurer") { restore(found) }
+            Button("Annuler", role: .cancel) {}
+        } message: { found in
+            Text("Personnes\u{00A0}: \(found.content.people.count)\nProjets\u{00A0}: \(found.content.projects.count)\nTransferts\u{00A0}: \(found.content.transfers.count)\nDépenses\u{00A0}: \(found.content.expenses.count)\nJustificatifs\u{00A0}: \(found.content.attachments.count)")
+        }
         .frame(width: 480)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func chooseBackup() {
+        restoreFailure = nil
+        restored = nil
+        do {
+            guard try repository.isEmpty() else { throw RestoreError.notEmpty }
+            guard let url = pickFolder() else { return }
+            restoring = try CheckedBackup(folder: url)
+        } catch {
+            restoreFailure = error.localizedDescription
+        }
+    }
+
+    private func restore(_ found: CheckedBackup) {
+        do {
+            try repository.restore(found)
+            restored = found.name
+        } catch {
+            restoreFailure = error.localizedDescription
+        }
     }
 
     private func pickFolder() -> URL? {

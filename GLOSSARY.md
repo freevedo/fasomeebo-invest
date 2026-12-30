@@ -9,6 +9,7 @@
 - **Entry**: a transfer or an expense. The journal lists all entries.
 - **Backup**: a dated folder with a full copy of the data, written once a day into the folder the owner chose.
 - **Export**: the same folder, written on demand anywhere.
+- **Restore**: loading a backup into an app that holds nothing but the owner.
 - **Invested**: the sum of expenses on investment projects. Transfers never count.
 - **Balance held**: money a person received and has not yet spent or passed on, in XOF. Negative means the owner owes that person. The owner has no balance.
 - **Family support**: a project with `isInvestment = false`. Listed, but left out of invested totals.
