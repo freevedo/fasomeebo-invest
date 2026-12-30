@@ -18,6 +18,12 @@ struct Day: Hashable, Comparable {
         rawValue = parts.year! * 10_000 + parts.month! * 100 + parts.day!
     }
 
+    /// Noon of that day on this Mac, for date pickers and formatting. Never stored.
+    var date: Date {
+        let parts = DateComponents(year: rawValue / 10_000, month: rawValue / 100 % 100, day: rawValue % 100, hour: 12)
+        return Self.calendar(.current).date(from: parts)!
+    }
+
     static func < (lhs: Day, rhs: Day) -> Bool { lhs.rawValue < rhs.rawValue }
 
     /// Always Gregorian, whatever calendar the Mac is set to.
