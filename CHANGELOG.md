@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v0.5.0 (2026-12-30)
+
+### Features
+
+- Restore a backup into an empty app ([#6](https://github.com/freevedo/fasomeebo-invest/pull/6),
+  [`6c95eeb`](https://github.com/freevedo/fasomeebo-invest/commit/6c95eeb718e8708aebb5590fd2545a70bb34f922))
+
+
 ## v0.4.0 (2026-12-30)
 
 ### Features
