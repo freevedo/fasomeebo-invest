@@ -35,7 +35,7 @@ struct FasomeeboApp: App {
             if case .success(let state) = state { AppCommands(state: state) }
         }
         Settings {
-            if case .success(let state) = state { SettingsView(backup: state.backup) }
+            if case .success(let state) = state { SettingsView(backup: state.backup, repository: state.repository) }
         }
     }
 }

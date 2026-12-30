@@ -255,6 +255,103 @@ struct Repository {
         try context.fetch(FetchDescriptor<Attachment>(sortBy: [SortDescriptor(\.createdAt)]))
     }
 
+    // MARK: Restore
+
+    /// True while there is nothing but the owner created on first launch.
+    func isEmpty() throws -> Bool {
+        let owner = PersonRole.owner.rawValue
+        return try context.fetchCount(FetchDescriptor<Person>(predicate: #Predicate { $0.roleRaw != owner })) == 0
+            && context.fetchCount(FetchDescriptor<Project>()) == 0
+            && context.fetchCount(FetchDescriptor<Transfer>()) == 0
+            && context.fetchCount(FetchDescriptor<Expense>()) == 0
+            && context.fetchCount(FetchDescriptor<Attachment>()) == 0
+    }
+
+    /// Everything as it was saved, ids and dates included, or nothing at all.
+    func restore(_ backup: CheckedBackup) throws {
+        guard try isEmpty() else { throw RestoreError.notEmpty }
+        // The owner is filled in rather than replaced: a view may be showing it.
+        let owner = try seedOwner()
+        let content = backup.content
+        try write {
+            var people: [UUID: Person] = [:], projects: [UUID: Project] = [:]
+            var transfers: [UUID: Transfer] = [:], expenses: [UUID: Expense] = [:]
+            for item in content.people {
+                let isOwner = item.role == PersonRole.owner.rawValue
+                let person = isOwner ? owner : Person(name: item.name, role: .other)
+                if !isOwner { context.insert(person) }
+                person.id = item.id
+                person.createdAt = item.createdAt
+                person.updatedAt = item.updatedAt
+                person.name = item.name
+                person.roleRaw = item.role
+                person.isArchived = item.isArchived
+                person.phone = item.phone
+                person.note = item.note
+                people[item.id] = person
+            }
+            for item in content.projects {
+                let project = Project(name: item.name, kind: .other, startDay: Day(.now))
+                context.insert(project)
+                project.id = item.id
+                project.createdAt = item.createdAt
+                project.updatedAt = item.updatedAt
+                project.kindRaw = item.kind
+                project.statusRaw = item.status
+                project.startDay = item.startDay
+                project.isInvestment = item.isInvestment
+                project.isArchived = item.isArchived
+                project.location = item.location
+                project.details = item.details
+                projects[item.id] = project
+            }
+            for item in content.transfers {
+                let transfer = Transfer()
+                context.insert(transfer)
+                transfer.id = item.id
+                transfer.createdAt = item.createdAt
+                transfer.updatedAt = item.updatedAt
+                transfer.day = item.day
+                transfer.sender = item.sender.flatMap { people[$0] }
+                transfer.recipient = item.recipient.flatMap { people[$0] }
+                transfer.amountMinor = item.amountMinor
+                transfer.currencyRaw = item.currency
+                transfer.receivedXOF = item.receivedXOF
+                transfer.feeMinor = item.feeMinor
+                transfer.methodRaw = item.method
+                transfer.intendedProject = item.intendedProject.flatMap { projects[$0] }
+                transfer.note = item.note
+                transfers[item.id] = transfer
+            }
+            for item in content.expenses {
+                let expense = Expense()
+                context.insert(expense)
+                expense.id = item.id
+                expense.createdAt = item.createdAt
+                expense.updatedAt = item.updatedAt
+                expense.day = item.day
+                expense.amountXOF = item.amountXOF
+                expense.project = item.project.flatMap { projects[$0] }
+                expense.payer = item.payer.flatMap { people[$0] }
+                expense.categoryRaw = item.category
+                expense.supplier = item.supplier
+                expense.note = item.note
+                expenses[item.id] = expense
+            }
+            for item in content.attachments {
+                let attachment = Attachment(
+                    fileName: item.fileName, mimeType: item.mimeType, data: backup.files[item.id] ?? Data(),
+                    sha256: item.sha256)
+                context.insert(attachment)
+                attachment.id = item.id
+                attachment.createdAt = item.createdAt
+                attachment.updatedAt = item.updatedAt
+                attachment.expense = item.expense.flatMap { expenses[$0] }
+                attachment.transfer = item.transfer.flatMap { transfers[$0] }
+            }
+        }
+    }
+
     // MARK: Helpers
 
     private func write(_ change: () -> Void) throws {

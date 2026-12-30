@@ -18,6 +18,8 @@ The build script fails if the app is not sandboxed or has a network entitlement.
 
 - `Domain/` holds every money rule and knows nothing about SwiftData or SwiftUI. Views never compute money.
 - `Services/` holds the backup. Each one is a folder: `data.json` (everything, the only file a restore will read), `transfers.csv`, `expenses.csv` and `attachments/`. A change to the format of `data.json` needs a new `schemaVersion`.
+- A restore only works in an empty app. To empty it, quit the app and move every `Fasomeebo.store*` file and the hidden `.Fasomeebo_SUPPORT` folder, if there is one, out of `~/Library/Containers/com.freevedo.fasomeebo/Data/Library/Application Support/`. Keep them until the restore is checked.
+- `FasomeeboTests/Fixtures/schema-v1.store` was written by v0.1.0: a test opens it to prove that an update keeps the data. Add one for each new schema version, never replace one.
 - `Data/` holds the versioned schema and `Repository`, the only place that writes.
 - Interface text is French, in `Localizable.xcstrings`. Code is English.
 

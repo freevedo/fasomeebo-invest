@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "fr",
   "strings" : {
+    "« %@ » a été restaurée." : {
+
+    },
     "(aucun)" : {
 
     },
@@ -144,6 +147,9 @@
     "Catégorie" : {
 
     },
+    "Ce dossier n’est pas une sauvegarde. Choisissez un dossier dont le nom commence par Fasomeebo, suivi d’une date." : {
+
+    },
     "Ce montant est trop élevé. Vérifiez les zéros." : {
 
     },
@@ -157,6 +163,12 @@
 
     },
     "Cette personne est archivée" : {
+
+    },
+    "Cette sauvegarde est endommagée. Rien n’a été restauré." : {
+
+    },
+    "Cette sauvegarde vient d’une version plus récente de l’app. Mettez l’app à jour." : {
 
     },
     "Choisir" : {
@@ -327,6 +339,9 @@
     "Journal" : {
 
     },
+    "L’app contient déjà des données. Une sauvegarde ne peut être restaurée que dans une app vide." : {
+
+    },
     "L’expéditeur et le destinataire doivent être différents." : {
 
     },
@@ -337,6 +352,9 @@
 
     },
     "La sauvegarde a échoué : %@" : {
+
+    },
+    "Le justificatif « %@ » est absent ou endommagé dans cette sauvegarde. Rien n’a été restauré." : {
 
     },
     "Le montant reçu doit être supérieur à zéro." : {
@@ -453,10 +471,23 @@
     "Personnes" : {
 
     },
+    "Personnes : %lld\nProjets : %lld\nTransferts : %lld\nDépenses : %lld\nJustificatifs : %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Personnes : %1$lld\nProjets : %2$lld\nTransferts : %3$lld\nDépenses : %4$lld\nJustificatifs : %5$lld"
+          }
+        }
+      }
+    },
     "Plantation" : {
 
     },
     "Plantes et animaux" : {
+
+    },
+    "Possible seulement dans une app vide, sans projet, sans écriture et sans autre personne que vous. Le nombre d’éléments trouvés est affiché avant la restauration." : {
 
     },
     "Prévu" : {
@@ -492,7 +523,16 @@
     "Réglages…" : {
 
     },
+    "Restauration" : {
+
+    },
     "Restaurer" : {
+
+    },
+    "Restaurer « %@ » ?" : {
+
+    },
+    "Restaurer une sauvegarde…" : {
 
     },
     "Rétablir" : {
