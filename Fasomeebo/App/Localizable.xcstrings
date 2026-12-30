@@ -105,6 +105,9 @@
     "Aucun" : {
 
     },
+    "Aucun dossier choisi" : {
+
+    },
     "Aucun projet" : {
 
     },
@@ -112,6 +115,9 @@
 
     },
     "Aucun résultat pour « %@ »" : {
+
+    },
+    "Aucune" : {
 
     },
     "Aucune opération" : {
@@ -151,6 +157,12 @@
 
     },
     "Cette personne est archivée" : {
+
+    },
+    "Choisir" : {
+
+    },
+    "Choisir le dossier…" : {
 
     },
     "Choisir…" : {
@@ -198,6 +210,9 @@
     "Dépensé" : {
 
     },
+    "Dernière sauvegarde" : {
+
+    },
     "Des transferts ou des dépenses y sont rattachés." : {
 
     },
@@ -217,6 +232,12 @@
 
     },
     "Devise" : {
+
+    },
+    "Dossier" : {
+
+    },
+    "Écrit la même copie dans le dossier de votre choix, avec des tableaux CSV pour Excel ou Numbers." : {
 
     },
     "Élevage" : {
@@ -259,6 +280,12 @@
 
     },
     "Espèces" : {
+
+    },
+    "Export" : {
+
+    },
+    "Exporter tout…" : {
 
     },
     "Facultatif" : {
@@ -307,6 +334,9 @@
 
     },
     "La date ne peut pas être dans le futur." : {
+
+    },
+    "La sauvegarde a échoué : %@" : {
 
     },
     "Le montant reçu doit être supérieur à zéro." : {
@@ -459,6 +489,9 @@
     "Reçu (FCFA)" : {
 
     },
+    "Réglages…" : {
+
+    },
     "Restaurer" : {
 
     },
@@ -469,6 +502,9 @@
 
     },
     "Saisissez un montant supérieur à zéro." : {
+
+    },
+    "Sauvegarde quotidienne" : {
 
     },
     "Service de transfert" : {
@@ -534,6 +570,9 @@
           }
         }
       }
+    },
+    "Une copie complète est écrite une fois par jour quand l’app est ouverte. Les anciennes copies ne sont jamais remplacées ni supprimées. Elles ne sont pas chiffrées." : {
+
     },
     "Une dépense de %@ payée par %@ existe déjà à la date du %@." : {
       "localizations" : {

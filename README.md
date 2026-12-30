@@ -17,6 +17,7 @@ CI also runs the UI tests in `FasomeeboUITests`. To run them locally, drop `-onl
 The build script fails if the app is not sandboxed or has a network entitlement.
 
 - `Domain/` holds every money rule and knows nothing about SwiftData or SwiftUI. Views never compute money.
+- `Services/` holds the backup. Each one is a folder: `data.json` (everything, the only file a restore will read), `transfers.csv`, `expenses.csv` and `attachments/`. A change to the format of `data.json` needs a new `schemaVersion`.
 - `Data/` holds the versioned schema and `Repository`, the only place that writes.
 - Interface text is French, in `Localizable.xcstrings`. Code is English.
 

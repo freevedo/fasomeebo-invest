@@ -4,34 +4,37 @@ struct RootView: View {
     @Bindable var state: AppState
 
     var body: some View {
-        NavigationSplitView {
-            List(Destination.allCases, id: \.self, selection: $state.destination) { destination in
-                Label(destination.label, systemImage: destination.symbol)
-            }
-            .navigationSplitViewColumnWidth(min: 160, ideal: 190)
-        } content: {
-            Group {
+        VStack(spacing: 0) {
+            NavigationSplitView {
+                List(Destination.allCases, id: \.self, selection: $state.destination) { destination in
+                    Label(destination.label, systemImage: destination.symbol)
+                }
+                .navigationSplitViewColumnWidth(min: 160, ideal: 190)
+            } content: {
+                Group {
+                    switch state.destination {
+                    case .projects: ProjectList(state: state)
+                    case .people: PeopleList(state: state)
+                    case .journal: JournalList(state: state)
+                    case .overview, nil: Color.clear.navigationTitle(state.destination?.label ?? "")
+                    }
+                }
+                .navigationSplitViewColumnWidth(
+                    min: state.destination == .journal ? 320 : 240, ideal: state.destination == .journal ? 350 : 290)
+            } detail: {
                 switch state.destination {
-                case .projects: ProjectList(state: state)
-                case .people: PeopleList(state: state)
-                case .journal: JournalList(state: state)
-                case .overview, nil: Color.clear.navigationTitle(state.destination?.label ?? "")
+                case .projects: ProjectDetail(state: state)
+                case .people: PersonDetail(state: state)
+                case .journal: JournalDetail(state: state)
+                // Placeholder until T9.
+                case .overview:
+                    ContentUnavailableView(
+                        "Bientôt disponible", systemImage: "clock",
+                        description: Text("Cet écran arrive dans une prochaine version."))
+                case nil: Color.clear
                 }
             }
-            .navigationSplitViewColumnWidth(
-                min: state.destination == .journal ? 320 : 240, ideal: state.destination == .journal ? 350 : 290)
-        } detail: {
-            switch state.destination {
-            case .projects: ProjectDetail(state: state)
-            case .people: PersonDetail(state: state)
-            case .journal: JournalDetail(state: state)
-            // Placeholder until T9.
-            case .overview:
-                ContentUnavailableView(
-                    "Bientôt disponible", systemImage: "clock",
-                    description: Text("Cet écran arrive dans une prochaine version."))
-            case nil: Color.clear
-            }
+            BackupFailureBanner(backup: state.backup)
         }
         .frame(minWidth: 820, minHeight: 480)
         .sheet(item: $state.sheet) { sheet in

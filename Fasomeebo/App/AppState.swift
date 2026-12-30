@@ -50,6 +50,7 @@ enum Sheet: Hashable, Identifiable {
 final class AppState {
     let container: ModelContainer
     let repository: Repository
+    let backup: Backup
 
     var destination: Destination? = .projects
     var project: Project?
@@ -72,6 +73,7 @@ final class AppState {
     init(_ container: ModelContainer) throws {
         self.container = container
         repository = Repository(container)
+        backup = Backup(repository)
         try repository.seedOwner()
     }
 
