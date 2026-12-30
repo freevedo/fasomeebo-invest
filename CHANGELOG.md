@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v0.4.0 (2026-12-30)
+
+### Features
+
+- Add daily backup and export ([#5](https://github.com/freevedo/fasomeebo-invest/pull/5),
+  [`277bab9`](https://github.com/freevedo/fasomeebo-invest/commit/277bab934339c684db4c8a196ba81d8b163f3db3))
+
+
 ## v0.3.0 (2026-12-30)
 
 ### Features
