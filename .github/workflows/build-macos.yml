@@ -1,0 +1,83 @@
+# Build Fasomeebo.app as one .dmg per architecture (arm64, x86_64), ad-hoc signed.
+#
+# - Run by hand (Actions > Build macOS app > Run workflow): .dmg kept as artifacts for 7 days.
+# - With a tag (input, or called by a release workflow): the .dmg and .sha256 are also
+#   attached to that GitHub release, which must already exist.
+#
+# Both images are built on the xcode-27 runner (arm64 only), the one ci.yml uses: the macos-15
+# and macos-26 images do not ship Xcode 27. The x86_64 image is therefore cross-compiled on
+# Apple silicon (ARCHS=x86_64) and is not run here.
+# DEVELOPER_DIR: keep in sync with ci.yml.
+# A caller using workflow_call must grant `contents: write` for the release job.
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the .dmg files to (empty = artifacts only)
+        type: string
+        required: false
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to build and attach the .dmg files to
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-macos-${{ github.ref }}-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  dmg:
+    name: macOS ${{ matrix.arch }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - name: Build, verify and package
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: ./scripts/build-macos.sh --arch "$ARCH"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Fasomeebo-macOS-${{ matrix.arch }}
+          path: |
+            dist/*.dmg
+            dist/*.dmg.sha256
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    name: Attach to release
+    if: inputs.tag != ''
+    needs: dmg
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Fasomeebo-macOS-*
+          path: dist
+          merge-multiple: true
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: gh release upload "$TAG" dist/*.dmg dist/*.dmg.sha256 --clobber

@@ -1,0 +1,11 @@
+# Glossary
+
+- **Owner**: the app's user. Exactly one person has this role.
+- **Person**: anyone who holds or spends money: owner, family, manager, employee, other.
+- **Project**: what money is spent on: land, construction, plantation, livestock, business, savings, other.
+- **Transfer**: money moving from one person to another. It is not yet an investment.
+- **Fee**: the cost of a transfer, paid by the sender on top of the amount. Neither invested nor held by anyone.
+- **Expense**: money spent on a project, paid by one person.
+- **Invested**: the sum of expenses on investment projects. Transfers never count.
+- **Balance held**: money a person received and has not yet spent or passed on, in XOF. Negative means the owner owes that person. The owner has no balance.
+- **Family support**: a project with `isInvestment = false`. Listed, but left out of invested totals.

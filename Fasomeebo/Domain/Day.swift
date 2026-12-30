@@ -1,0 +1,29 @@
+import Foundation
+
+/// A calendar day stored as yyyymmdd, so a time zone change cannot move an entry.
+struct Day: Hashable, Comparable {
+    let rawValue: Int
+
+    /// Nil unless the number is a real calendar day (20270230 is refused).
+    init?(rawValue: Int) {
+        let parts = DateComponents(year: rawValue / 10_000, month: rawValue / 100 % 100, day: rawValue % 100)
+        guard (1900...9999).contains(rawValue / 10_000),
+              parts.isValidDate(in: Self.calendar(.gmt)) else { return nil }
+        self.rawValue = rawValue
+    }
+
+    /// The day it is at `date` in `timeZone`.
+    init(_ date: Date, in timeZone: TimeZone = .current) {
+        let parts = Self.calendar(timeZone).dateComponents([.year, .month, .day], from: date)
+        rawValue = parts.year! * 10_000 + parts.month! * 100 + parts.day!
+    }
+
+    static func < (lhs: Day, rhs: Day) -> Bool { lhs.rawValue < rhs.rawValue }
+
+    /// Always Gregorian, whatever calendar the Mac is set to.
+    private static func calendar(_ timeZone: TimeZone) -> Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        return calendar
+    }
+}

@@ -1,0 +1,21 @@
+# Release configuration for python-semantic-release (runs in the action's container only;
+# nothing from it enters the app). see "Releases" in README.md.
+[semantic_release]
+# Every MARKETING_VERSION line of the project (Debug and Release of the app target).
+version_variables = ["Fasomeebo.xcodeproj/project.pbxproj:MARKETING_VERSION"]
+tag_format = "v{version}"
+commit_parser = "conventional"
+allow_zero_version = true
+major_on_zero = false
+# [skip ci]: a push made with RELEASE_TOKEN would otherwise start the workflows again.
+commit_message = "chore(release): v{version} [skip ci]"
+
+[semantic_release.branches.main]
+match = "main"
+prerelease = false
+
+[semantic_release.changelog]
+exclude_commit_patterns = ['^Merge (pull request|branch)', '^chore\(release\)', '^wip']
+
+[semantic_release.changelog.default_templates]
+changelog_file = "CHANGELOG.md"

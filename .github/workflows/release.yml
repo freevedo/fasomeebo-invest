@@ -1,0 +1,78 @@
+# Release on every push to main, if the commits since the last tag call for one.
+#
+#   1. CI (build and tests) must pass.
+#   2. python-semantic-release reads the conventional commits since the last tag, decides the
+#      next version (fix -> patch, feat -> minor, breaking -> minor while below 1.0), sets
+#      MARKETING_VERSION in the Xcode project and writes CHANGELOG.md, commits
+#      "chore(release): vX.Y.Z [skip ci]", tags vX.Y.Z and creates the GitHub release.
+#   3. The macOS app is built for arm64 and x86_64 and the .dmg and .sha256 files are attached
+#      to that release (build-macos.yml).
+#
+# Commits that are only docs/chore/ci/test/style/refactor produce no release.
+# Config: releaserc.toml. Secret: RELEASE_TOKEN (see "Releases" in README.md).
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    # A called workflow cannot get more than its caller grants, even for jobs it skips
+    # (ci.yml's pr-title job asks for pull-requests: read).
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    # No job-level permissions on purpose: writes go through RELEASE_TOKEN, GITHUB_TOKEN stays contents: read.
+    name: Version, tag and changelog
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      released: ${{ steps.release.outputs.released || 'false' }}
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          # PSR pushes with its own github_token (token in the remote URL), not with these credentials.
+          persist-credentials: false
+
+      # Keep PSR on a real branch (not a detached HEAD), pinned to the commit CI tested.
+      - name: Pin the branch to the commit that was tested
+        env:
+          SHA: ${{ github.sha }}
+        run: git reset --hard "$SHA"
+
+      - name: Semantic release
+        id: release
+        # v10.7.0
+        uses: python-semantic-release/python-semantic-release@b700dbeb1f431a0fcc30a79f3f0869407fe07278
+        with:
+          config_file: releaserc.toml
+          github_token: ${{ secrets.RELEASE_TOKEN }}
+          git_committer_name: github-actions[bot]
+          git_committer_email: 41898282+github-actions[bot]@users.noreply.github.com
+
+  macos:
+    name: macOS app
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-macos.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}

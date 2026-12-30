@@ -1,0 +1,234 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		FA0000000000000000000040 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA0000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = FA0000000000000000000010;
+			remoteInfo = Fasomeebo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		FA0000000000000000000005 /* Fasomeebo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fasomeebo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA0000000000000000000006 /* FasomeeboTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FasomeeboTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA0000000000000000000007 /* Fasomeebo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Fasomeebo.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		FA0000000000000000000008 /* Fasomeebo */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Fasomeebo; sourceTree = "<group>"; };
+		FA0000000000000000000009 /* FasomeeboTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FasomeeboTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FA0000000000000000000012 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		FA0000000000000000000022 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		FA0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				FA0000000000000000000007,
+				FA0000000000000000000008,
+				FA0000000000000000000009,
+				FA0000000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		FA0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FA0000000000000000000005,
+				FA0000000000000000000006,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FA0000000000000000000010 /* Fasomeebo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA0000000000000000000014;
+			buildPhases = (
+				FA0000000000000000000011,
+				FA0000000000000000000012,
+				FA0000000000000000000013,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				FA0000000000000000000008,
+			);
+			name = Fasomeebo;
+			productName = Fasomeebo;
+			productReference = FA0000000000000000000005;
+			productType = "com.apple.product-type.application";
+		};
+		FA0000000000000000000020 /* FasomeeboTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA0000000000000000000024;
+			buildPhases = (
+				FA0000000000000000000021,
+				FA0000000000000000000022,
+				FA0000000000000000000023,
+			);
+			buildRules = ();
+			dependencies = (
+				FA0000000000000000000041,
+			);
+			fileSystemSynchronizedGroups = (
+				FA0000000000000000000009,
+			);
+			name = FasomeeboTests;
+			productName = FasomeeboTests;
+			productReference = FA0000000000000000000006;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FA0000000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					FA0000000000000000000020 = {
+						TestTargetID = FA0000000000000000000010;
+					};
+				};
+			};
+			buildConfigurationList = FA0000000000000000000004;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				Base,
+			);
+			mainGroup = FA0000000000000000000002;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FA0000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FA0000000000000000000010,
+				FA0000000000000000000020,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FA0000000000000000000013 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		FA0000000000000000000023 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FA0000000000000000000011 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		FA0000000000000000000021 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FA0000000000000000000041 = {
+			isa = PBXTargetDependency;
+			target = FA0000000000000000000010;
+			targetProxy = FA0000000000000000000040;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		FA0000000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		FA0000000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FA0000000000000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Fasomeebo.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freevedo.fasomeebo;
+				PRODUCT_NAME = Fasomeebo;
+			};
+			name = Debug;
+		};
+		FA0000000000000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Fasomeebo.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freevedo.fasomeebo;
+				PRODUCT_NAME = Fasomeebo;
+			};
+			name = Release;
+		};
+		FA0000000000000000000025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freevedo.fasomeeboTests;
+				PRODUCT_NAME = FasomeeboTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fasomeebo.app/Contents/MacOS/Fasomeebo";
+			};
+			name = Debug;
+		};
+		FA0000000000000000000026 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freevedo.fasomeeboTests;
+				PRODUCT_NAME = FasomeeboTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fasomeebo.app/Contents/MacOS/Fasomeebo";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FA0000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000031, FA0000000000000000000032); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		FA0000000000000000000014 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000015, FA0000000000000000000016); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		FA0000000000000000000024 = {isa = XCConfigurationList; buildConfigurations = (FA0000000000000000000025, FA0000000000000000000026); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = FA0000000000000000000001;
+}

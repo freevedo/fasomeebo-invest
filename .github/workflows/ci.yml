@@ -1,0 +1,43 @@
+# Build and test every pull request.
+# The release workflow can call this one, so nothing ships without passing it.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Build and tests
+    # The macos-* images stop at Xcode 26; the project is developed with Xcode 27.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      # Newest Xcode on the image; its default is older. Bump when the image adds one.
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version
+      - run: xcodebuild -scheme Fasomeebo -destination 'platform=macOS' -derivedDataPath .derivedData build test
+
+  pr-title:
+    # With squash merges the PR title becomes the commit that the release reads.
+    name: Conventional PR title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
