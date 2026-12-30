@@ -6,8 +6,10 @@ final class WorkedCaseUITests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
-        app.launchArguments = ["--in-memory", "-ApplePersistenceIgnoreState", "YES"]
+        // The flag comes last: before a "-key value" pair, it would leave "YES" as a file to open, and no window.
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "--in-memory"]
         app.launch()
+        XCTAssert(app.windows.firstMatch.waitForExistence(timeout: 10), "no window")
     }
 
     func testBalanceFollowsTheEntries() {
@@ -38,12 +40,12 @@ final class WorkedCaseUITests: XCTestCase {
 
     private func openSheet(_ key: String, _ modifiers: XCUIElement.KeyModifierFlags) {
         app.typeKey(key, modifierFlags: modifiers)
-        XCTAssert(app.sheets.firstMatch.waitForExistence(timeout: 10), "no sheet for \(key)")
+        XCTAssert(app.sheets.firstMatch.waitForExistence(timeout: 10), "no sheet for \(key)\n\(app.debugDescription)")
     }
 
     private func save() {
         app.typeKey(.return, modifierFlags: [])
-        XCTAssert(app.sheets.firstMatch.waitForNonExistence(timeout: 10), "the sheet did not close")
+        XCTAssert(app.sheets.firstMatch.waitForNonExistence(timeout: 10), "the sheet did not close\n\(app.debugDescription)")
     }
 
     /// Picks an item in the menu that currently shows `current`.
@@ -59,6 +61,6 @@ final class WorkedCaseUITests: XCTestCase {
         let shown = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", amount, amount)
         XCTAssert(
             app.windows.descendants(matching: .staticText).matching(shown).firstMatch.waitForExistence(timeout: 10),
-            "\(amount) is not shown")
+            "\(amount) is not shown\n\(app.debugDescription)")
     }
 }
