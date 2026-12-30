@@ -1,0 +1,259 @@
+import Foundation
+import SwiftData
+
+/// What the user enters for a transfer.
+struct TransferFields {
+    var day: Day
+    var sender: Person?
+    var recipient: Person?
+    var amount: Money
+    var receivedXOF: Int64
+    var feeMinor: Int64?
+    var method: TransferMethod?
+    var intendedProject: Project?
+    var note: String?
+}
+
+/// What the user enters for an expense.
+struct ExpenseFields {
+    var day: Day
+    var amountXOF: Int64
+    var project: Project?
+    var payer: Person?
+    var category: ExpenseCategory
+    var supplier: String?
+    var note: String?
+}
+
+struct ValidationError: Error, Equatable {
+    var issues: Set<ValidationIssue>
+}
+
+enum RepositoryError: Error {
+    /// A person or project with entries can only be archived.
+    case hasEntries
+    /// There is exactly one owner: never added, archived, deleted or given another role.
+    case ownerIsFixed
+}
+
+/// The only place that writes to the database. Input is checked before any model is touched,
+/// and every write is saved at once or rolled back.
+@MainActor
+struct Repository {
+    /// Kept because a context does not retain its container, and traps once it is gone.
+    private let container: ModelContainer
+    private var context: ModelContext { container.mainContext }
+
+    init(_ container: ModelContainer) {
+        self.container = container
+        context.autosaveEnabled = false
+    }
+
+    // MARK: People
+
+    /// The owner, created on first launch.
+    @discardableResult
+    func seedOwner() throws -> Person {
+        let role = PersonRole.owner.rawValue
+        if let owner = try context.fetch(FetchDescriptor<Person>(predicate: #Predicate { $0.roleRaw == role })).first {
+            return owner
+        }
+        let owner = Person(name: String(localized: "Moi"), role: .owner)
+        try write { context.insert(owner) }
+        return owner
+    }
+
+    @discardableResult
+    func addPerson(name: String, role: PersonRole, phone: String? = nil, note: String? = nil) throws -> Person {
+        guard role != .owner else { throw RepositoryError.ownerIsFixed }
+        let person = Person(name: try checked(name), role: role)
+        person.phone = phone
+        person.note = note
+        try write { context.insert(person) }
+        return person
+    }
+
+    func update(_ person: Person, name: String, role: PersonRole, phone: String?, note: String?) throws {
+        guard (person.role == .owner) == (role == .owner) else { throw RepositoryError.ownerIsFixed }
+        let name = try checked(name)
+        try write {
+            person.name = name
+            person.role = role
+            person.phone = phone
+            person.note = note
+            person.updatedAt = .now
+        }
+    }
+
+    func setArchived(_ isArchived: Bool, _ person: Person) throws {
+        guard person.role != .owner else { throw RepositoryError.ownerIsFixed }
+        try write {
+            person.isArchived = isArchived
+            person.updatedAt = .now
+        }
+    }
+
+    func delete(_ person: Person) throws {
+        guard person.role != .owner else { throw RepositoryError.ownerIsFixed }
+        guard (person.sentTransfers ?? []).isEmpty, (person.receivedTransfers ?? []).isEmpty,
+              (person.expenses ?? []).isEmpty else { throw RepositoryError.hasEntries }
+        try write { context.delete(person) }
+    }
+
+    // MARK: Projects
+
+    @discardableResult
+    func addProject(
+        name: String, kind: ProjectKind, status: ProjectStatus = .active, startDay: Day,
+        isInvestment: Bool = true, location: String? = nil, details: String? = nil
+    ) throws -> Project {
+        let project = Project(name: try checked(name), kind: kind, startDay: startDay)
+        project.status = status
+        project.isInvestment = isInvestment
+        project.location = location
+        project.details = details
+        try write { context.insert(project) }
+        return project
+    }
+
+    func update(
+        _ project: Project, name: String, kind: ProjectKind, status: ProjectStatus, startDay: Day,
+        isInvestment: Bool, location: String?, details: String?
+    ) throws {
+        let name = try checked(name)
+        try write {
+            project.name = name
+            project.kind = kind
+            project.status = status
+            project.startDay = startDay.rawValue
+            project.isInvestment = isInvestment
+            project.location = location
+            project.details = details
+            project.updatedAt = .now
+        }
+    }
+
+    func setArchived(_ isArchived: Bool, _ project: Project) throws {
+        try write {
+            project.isArchived = isArchived
+            project.updatedAt = .now
+        }
+    }
+
+    func delete(_ project: Project) throws {
+        guard (project.expenses ?? []).isEmpty, (project.intendedTransfers ?? []).isEmpty else {
+            throw RepositoryError.hasEntries
+        }
+        try write { context.delete(project) }
+    }
+
+    // MARK: Transfers and expenses
+
+    /// Adds a transfer, or updates `transfer` when given.
+    @discardableResult
+    func save(_ fields: TransferFields, to transfer: Transfer? = nil, today: Day = Day(.now)) throws -> Transfer {
+        let entry = TransferEntry(
+            id: transfer?.id ?? UUID(), day: fields.day, senderID: fields.sender?.id, recipientID: fields.recipient?.id,
+            amount: fields.amount, feeMinor: fields.feeMinor ?? 0, receivedXOF: fields.receivedXOF)
+        try check(Validation.issues(in: entry, today: today))
+        let target = transfer ?? Transfer()
+        try write {
+            if transfer == nil { context.insert(target) }
+            target.day = fields.day.rawValue
+            target.sender = fields.sender
+            target.recipient = fields.recipient
+            target.amountMinor = fields.amount.minor
+            target.currencyRaw = fields.amount.currency.rawValue
+            target.receivedXOF = fields.receivedXOF
+            target.feeMinor = fields.feeMinor
+            target.methodRaw = fields.method?.rawValue
+            target.intendedProject = fields.intendedProject
+            target.note = fields.note
+            target.updatedAt = .now
+        }
+        return target
+    }
+
+    /// Adds an expense, or updates `expense` when given.
+    @discardableResult
+    func save(_ fields: ExpenseFields, to expense: Expense? = nil, today: Day = Day(.now)) throws -> Expense {
+        let entry = ExpenseEntry(
+            id: expense?.id ?? UUID(), day: fields.day, amountXOF: fields.amountXOF, projectID: fields.project?.id,
+            payerID: fields.payer?.id, isInvestment: fields.project?.isInvestment ?? false)
+        try check(Validation.issues(in: entry, today: today))
+        let target = expense ?? Expense()
+        try write {
+            if expense == nil { context.insert(target) }
+            target.day = fields.day.rawValue
+            target.amountXOF = fields.amountXOF
+            target.project = fields.project
+            target.payer = fields.payer
+            target.categoryRaw = fields.category.rawValue
+            target.supplier = fields.supplier
+            target.note = fields.note
+            target.updatedAt = .now
+        }
+        return target
+    }
+
+    /// Attachments go with it.
+    func delete(_ transfer: Transfer) throws { try write { context.delete(transfer) } }
+
+    /// Attachments go with it.
+    func delete(_ expense: Expense) throws { try write { context.delete(expense) } }
+
+    // MARK: Domain view of the data
+
+    func transferEntries() throws -> [TransferEntry] {
+        try context.fetch(FetchDescriptor<Transfer>()).map(TransferEntry.init)
+    }
+
+    func expenseEntries() throws -> [ExpenseEntry] {
+        try context.fetch(FetchDescriptor<Expense>()).map(ExpenseEntry.init)
+    }
+
+    // MARK: Helpers
+
+    private func write(_ change: () -> Void) throws {
+        change()
+        do { try context.save() } catch {
+            context.rollback()
+            throw error
+        }
+    }
+
+    private func check(_ issues: Set<ValidationIssue>) throws {
+        if !issues.isEmpty { throw ValidationError(issues: issues) }
+    }
+
+    private func checked(_ name: String) throws -> String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        try check(trimmed.isEmpty ? [.missingName] : [])
+        return trimmed
+    }
+}
+
+/// A stored day or currency the app cannot read: reported, never guessed, because a guess
+/// would silently change the totals.
+struct UnreadableEntry: Error { var id: UUID }
+
+extension TransferEntry {
+    init(_ transfer: Transfer) throws {
+        guard let day = Day(rawValue: transfer.day), let currency = Currency(rawValue: transfer.currencyRaw) else {
+            throw UnreadableEntry(id: transfer.id)
+        }
+        self.init(
+            id: transfer.id, day: day, senderID: transfer.sender?.id, recipientID: transfer.recipient?.id,
+            amount: Money(minor: transfer.amountMinor, currency: currency),
+            feeMinor: transfer.feeMinor ?? 0, receivedXOF: transfer.receivedXOF)
+    }
+}
+
+extension ExpenseEntry {
+    init(_ expense: Expense) throws {
+        guard let day = Day(rawValue: expense.day) else { throw UnreadableEntry(id: expense.id) }
+        self.init(
+            id: expense.id, day: day, amountXOF: expense.amountXOF, projectID: expense.project?.id,
+            payerID: expense.payer?.id, isInvestment: expense.project?.isInvestment ?? false)
+    }
+}

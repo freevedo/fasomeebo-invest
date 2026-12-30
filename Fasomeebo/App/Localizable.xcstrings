@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "Fasomeebo" : {
+      "shouldTranslate" : false
+    },
+    "Impossible d’ouvrir la base de données" : {
+
+    },
+    "Les écrans de saisie arrivent dans une prochaine version." : {
+
+    },
+    "Moi" : {
+      "comment" : "Default name of the owner"
+    }
+  },
+  "version" : "1.0"
+}
