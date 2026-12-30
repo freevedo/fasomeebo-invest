@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v0.3.0 (2026-12-30)
+
+### Features
+
+- Show balances and invested totals ([#4](https://github.com/freevedo/fasomeebo-invest/pull/4),
+  [`27e97aa`](https://github.com/freevedo/fasomeebo-invest/commit/27e97aa306cc24ae37ab9180b7e5a6da4b92de34))
+
+
 ## v0.2.0 (2026-12-30)
 
 ### Features
