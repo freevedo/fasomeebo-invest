@@ -1,4 +1,5 @@
 import SwiftData
+import QuickLook
 import SwiftUI
 
 struct JournalList: View {
@@ -105,15 +106,7 @@ struct JournalDetail: View {
 
     @ViewBuilder private var content: some View {
         if let entry = state.entry {
-            Form {
-                DetailHeader(
-                    name: entry.title, subtitle: Text("\(Image(systemName: entry.symbol)) \(entry.kindLabel)"))
-                switch entry {
-                case .transfer(let transfer): TransferSections(transfer: transfer)
-                case .expense(let expense): ExpenseSections(expense: expense)
-                }
-            }
-            .formStyle(.grouped)
+            EntryDetail(state: state, entry: entry).id(entry)
         } else if transfers.isEmpty, expenses.isEmpty {
             NoEntries(state: state, symbol: Destination.journal.symbol)
         } else if !JournalMonth.months(transfers, expenses, matching: state.search, filter: state.filter).isEmpty {
@@ -131,6 +124,85 @@ struct JournalDetail: View {
                 "Aucun résultat pour «\u{00A0}\(state.search)\u{00A0}»", systemImage: "magnifyingglass",
                 description: Text("Vérifiez l’orthographe ou lancez une nouvelle recherche."))
         }
+    }
+}
+
+private struct EntryDetail: View {
+    let state: AppState
+    let entry: JournalEntry
+    @State private var isChoosing = false
+    @State private var isAdding = false
+    @State private var failure: String?
+    @State private var deleting: Attachment?
+    @State private var preview: URL?
+    @State private var previews: [URL] = []
+
+    var body: some View {
+        Form {
+            DetailHeader(
+                name: entry.title, subtitle: Text("\(Image(systemName: entry.symbol)) \(entry.kindLabel)"))
+            switch entry {
+            case .transfer(let transfer): TransferSections(transfer: transfer)
+            case .expense(let expense): ExpenseSections(expense: expense)
+            }
+            ReceiptSection(
+                receipts: entry.receipts, isAdding: isAdding, failure: failure, add: { isChoosing = true }, open: open,
+                delete: { deleting = $0 })
+        }
+        .formStyle(.grouped)
+        .fileImporter(
+            isPresented: $isChoosing, allowedContentTypes: [.image, .pdf], allowsMultipleSelection: true
+        ) { result in
+            switch result {
+            case .success(let urls): add(urls)
+            case .failure(let error): failure = error.localizedDescription
+            }
+        }
+        .dropDestination(for: URL.self) { urls, _ in
+            guard !isAdding, !urls.isEmpty else { return false }
+            add(urls)
+            return true
+        }
+        .quickLookPreview($preview, in: previews)
+        .alert(
+            "Supprimer ce justificatif\u{00A0}?",
+            isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting
+        ) { receipt in
+            Button("Supprimer", role: .destructive) { attempt { try state.repository.delete(receipt) } }
+            Button("Annuler", role: .cancel) {}
+        } message: { receipt in
+            Text("«\u{00A0}\(receipt.fileName)\u{00A0}». Cette action est définitive.")
+        }
+    }
+
+    private func add(_ urls: [URL]) {
+        isAdding = true
+        failure = nil
+        Task {
+            // Large photos take a moment to resize.
+            let read = await Task.detached { Result { try urls.map(ReceiptFile.init(url:)) } }.value
+            isAdding = false
+            attempt {
+                let files = try read.get()
+                switch entry {
+                case .transfer(let transfer): try state.repository.add(files, to: transfer)
+                case .expense(let expense): try state.repository.add(files, to: expense)
+                }
+            }
+        }
+    }
+
+    private func open(_ receipt: Attachment) {
+        attempt {
+            let receipts = entry.receipts
+            previews = try receipts.map(ReceiptPreview.write)
+            preview = receipts.firstIndex(of: receipt).map { previews[$0] }
+        }
+    }
+
+    private func attempt(_ action: () throws -> Void) {
+        failure = nil
+        do { try action() } catch { failure = error.localizedDescription }
     }
 }
 

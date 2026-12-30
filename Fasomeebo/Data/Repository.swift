@@ -193,6 +193,39 @@ struct Repository {
     /// Attachments go with it.
     func delete(_ expense: Expense) throws { try write { context.delete(expense) } }
 
+    /// All of them, or none.
+    func add(_ files: [ReceiptFile], to transfer: Transfer) throws {
+        try add(files, isStored: transfer.modelContext != nil) { $0.transfer = transfer }
+    }
+
+    /// All of them, or none.
+    func add(_ files: [ReceiptFile], to expense: Expense) throws {
+        try add(files, isStored: expense.modelContext != nil) { $0.expense = expense }
+    }
+
+    private func add(_ files: [ReceiptFile], isStored: Bool, link: (Attachment) -> Void) throws {
+        // The entry may have been deleted while the files were being read.
+        guard isStored else { return }
+        try write {
+            for file in files {
+                let attachment = Attachment(
+                    fileName: file.name, mimeType: file.mimeType, data: file.data,
+                    sha256: Attachment.sha256(of: file.data))
+                context.insert(attachment)
+                link(attachment)
+            }
+        }
+    }
+
+    func delete(_ attachment: Attachment) throws {
+        try write {
+            // Unlinked first, so that no view reads it once deleted.
+            attachment.expense = nil
+            attachment.transfer = nil
+            context.delete(attachment)
+        }
+    }
+
     /// The transfer entered last, whose people and currency a new one repeats.
     func lastTransfer() throws -> Transfer? {
         var latest = FetchDescriptor<Transfer>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])

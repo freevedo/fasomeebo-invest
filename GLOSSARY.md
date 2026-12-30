@@ -10,6 +10,7 @@
 - **Backup**: a dated folder with a full copy of the data, written once a day into the folder the owner chose.
 - **Export**: the same folder, written on demand anywhere.
 - **Restore**: loading a backup into an app that holds nothing but the owner.
+- **Receipt** (`Attachment` in code): a photo or PDF that proves a transfer or an expense.
 - **Filter**: period, project and person, applied to the overview and the journal. A balance is the one on the last day of the period, and ignores the project.
 - **Invested**: the sum of expenses on investment projects. Transfers never count.
 - **Balance held**: money a person received and has not yet spent or passed on, in XOF. Negative means the owner owes that person. The owner has no balance.
