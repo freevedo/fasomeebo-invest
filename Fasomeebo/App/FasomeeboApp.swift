@@ -11,7 +11,10 @@ struct FasomeeboApp: App {
             let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
                 || ProcessInfo.processInfo.arguments.contains("--in-memory")
             let state = try AppState(isTesting ? Store.inMemory() : Store.onDisk())
-            if !isTesting { state.backup.start() }
+            if !isTesting {
+                state.backup.start()
+                ReceiptPreview.removeAll()
+            }
             return state
         }
     }

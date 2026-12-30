@@ -55,6 +55,15 @@ enum JournalEntry: Hashable {
         return Money(minor: transfer.amountMinor, currency: .eur)
     }
 
+    /// In the order in which they were added.
+    var receipts: [Attachment] {
+        let receipts = switch self {
+        case .transfer(let transfer): transfer.attachments
+        case .expense(let expense): expense.attachments
+        }
+        return (receipts ?? []).sorted { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
+    }
+
     func passes(_ filter: EntryFilter) -> Bool {
         switch self {
         case .transfer(let transfer):

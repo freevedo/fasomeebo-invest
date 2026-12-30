@@ -4,6 +4,12 @@
     "« %@ » a été restaurée." : {
 
     },
+    "« %@ » n’est pas une photo ou un PDF lisible. Rien n’a été ajouté." : {
+
+    },
+    "« %@ ». Cette action est définitive." : {
+
+    },
     "(aucun)" : {
 
     },
@@ -150,10 +156,16 @@
     "Achat de terrain" : {
 
     },
+    "Afficher" : {
+
+    },
     "Afficher les archives" : {
 
     },
     "Ajouter" : {
+
+    },
+    "Ajouter un justificatif…" : {
 
     },
     "Ajoutez l’argent envoyé (transfert) ou dépensé pour un projet (dépense)." : {
@@ -523,6 +535,9 @@
     "Journal" : {
 
     },
+    "Justificatifs" : {
+
+    },
     "L’app contient déjà des données. Une sauvegarde ne peut être restaurée que dans une app vide." : {
 
     },
@@ -720,6 +735,9 @@
         }
       }
     },
+    "Photos ou PDF. Vous pouvez aussi les glisser sur cette page. Les photos sont réduites et leur lieu de prise de vue est effacé." : {
+
+    },
     "Plantation" : {
 
     },
@@ -816,7 +834,13 @@
     "Supprimer" : {
 
     },
+    "Supprimer « %@ »" : {
+
+    },
     "Supprimer « %@ » ?" : {
+
+    },
+    "Supprimer ce justificatif ?" : {
 
     },
     "Supprimer ce transfert ?" : {
