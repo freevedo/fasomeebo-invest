@@ -36,6 +36,16 @@ final class WorkedCaseUITests: XCTestCase {
         save()
         showPeople()
         expectAmount("150\u{202F}000")
+
+        // The project's page leads to the expense, and back.
+        app.staticTexts["Projets"].firstMatch.click()
+        expectAmount("350\u{202F}000")
+        let addReceipt = app.buttons["Ajouter un justificatif…"]
+        app.windows.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Payé par Issa"))
+            .firstMatch.click()
+        XCTAssert(addReceipt.waitForExistence(timeout: 10), "the expense did not open\n\(app.debugDescription)")
+        app.buttons["Retour"].firstMatch.click()
+        XCTAssert(addReceipt.waitForNonExistence(timeout: 10), "the expense did not close\n\(app.debugDescription)")
     }
 
     private func openSheet(_ key: String, _ modifiers: XCUIElement.KeyModifierFlags) {

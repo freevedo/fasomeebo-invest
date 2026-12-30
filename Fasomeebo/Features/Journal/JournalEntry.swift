@@ -12,6 +12,13 @@ enum JournalEntry: Hashable {
         }
     }
 
+    var id: UUID {
+        switch self {
+        case .transfer(let transfer): transfer.id
+        case .expense(let expense): expense.id
+        }
+    }
+
     var createdAt: Date {
         switch self {
         case .transfer(let transfer): transfer.createdAt
@@ -64,6 +71,13 @@ enum JournalEntry: Hashable {
         return (receipts ?? []).sorted { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
     }
 
+    var receiptCount: Int {
+        switch self {
+        case .transfer(let transfer): transfer.attachments?.count ?? 0
+        case .expense(let expense): expense.attachments?.count ?? 0
+        }
+    }
+
     func passes(_ filter: EntryFilter) -> Bool {
         switch self {
         case .transfer(let transfer):
@@ -112,6 +126,23 @@ struct JournalMonth: Identifiable {
         guard let first = Day(rawValue: id * 100 + 1) else { return String(localized: "Date inconnue") }
         let title = first.date.formatted(.dateTime.month(.wide).year())
         return title.prefix(1).uppercased() + title.dropFirst()
+    }
+
+    /// Nil when an expense cannot be read.
+    var spentXOF: Int64? {
+        let expenses = entries.compactMap { if case .expense(let expense) = $0 { expense } else { nil } }
+        return (try? expenses.map(ExpenseEntry.init)).map(Balances.spent)
+    }
+
+    static func count(_ months: [JournalMonth]) -> Int { months.reduce(0) { $0 + $1.entries.count } }
+
+    /// The first months that hold at least `count` entries. Never part of a month, whose total would look wrong.
+    static func newest(_ count: Int, of months: [JournalMonth]) -> [JournalMonth] {
+        var shown = 0
+        return Array(months.prefix { month in
+            defer { shown += month.entries.count }
+            return shown < count
+        })
     }
 
     static func months(

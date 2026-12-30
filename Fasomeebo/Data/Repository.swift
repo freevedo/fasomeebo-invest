@@ -470,8 +470,12 @@ extension Balances {
               let expenses = try? expenses.map(ExpenseEntry.init) else { return nil }
         return byPerson(transfers: transfers, expenses: expenses, ownerID: owner.id)
     }
+}
 
-    static func spent(on project: Project, _ expenses: [Expense]) -> Int64? {
-        (try? expenses.filter { $0.project == project }.map(ExpenseEntry.init)).map(spent)
+extension ProjectHistory {
+    /// `expenses` may include those of other projects.
+    init?(_ project: Project, _ expenses: [Expense]) {
+        guard let entries = try? expenses.filter({ $0.project == project }).map(ExpenseEntry.init) else { return nil }
+        self.init(entries)
     }
 }

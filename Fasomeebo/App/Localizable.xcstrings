@@ -138,10 +138,45 @@
         }
       }
     },
+    "%lld" : {
+
+    },
+    "%lld justificatifs" : {
+
+    },
     "%lld opération" : {
 
     },
     "%lld opérations" : {
+
+    },
+    "%lld, du %@ au %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld, du %2$@ au %3$@"
+          }
+        }
+      }
+    },
+    "%lld, le %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld, le %2$@"
+          }
+        }
+      }
+    },
+    "%lld, non comptés dans le total" : {
+
+    },
+    "1 justificatif" : {
+
+    },
+    "1, non compté dans le total" : {
 
     },
     "12 derniers mois" : {
@@ -157,6 +192,28 @@
 
     },
     "Afficher" : {
+
+    },
+    "Afficher l’opération précédente" : {
+
+    },
+    "Afficher la dépense précédente" : {
+
+    },
+    "Afficher le justificatif %@, %@, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Afficher le justificatif %1$@, %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "Afficher les %lld dépenses précédentes" : {
+
+    },
+    "Afficher les %lld opérations précédentes" : {
 
     },
     "Afficher les archives" : {
@@ -175,6 +232,9 @@
 
     },
     "Ajoutez une première personne" : {
+
+    },
+    "Ajoutez-en une avec Nouvelle dépense (⌘N) en choisissant ce projet." : {
 
     },
     "Annuler" : {
@@ -201,6 +261,9 @@
     "Aucun dossier choisi" : {
 
     },
+    "Aucun justificatif. Ouvrez une dépense pour lui en ajouter un." : {
+
+    },
     "Aucun projet" : {
 
     },
@@ -214,6 +277,9 @@
 
     },
     "Aucune" : {
+
+    },
+    "Aucune dépense" : {
 
     },
     "Aucune dépense d’investissement" : {
@@ -343,11 +409,33 @@
     "Dépensé" : {
 
     },
+    "Dépensé · %@" : {
+
+    },
+    "Dépenses" : {
+
+    },
+    "Dépenses affichées" : {
+
+    },
     "Dépenses d’investissement cumulées" : {
 
     },
     "Dépenses d’investissement par mois" : {
 
+    },
+    "Dépenses par mois" : {
+
+    },
+    "Dépenses par mois, de %@ à %@. Mois le plus élevé : %@, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Dépenses par mois, de %1$@ à %2$@. Mois le plus élevé : %3$@, %4$@"
+          }
+        }
+      }
     },
     "Depuis le début" : {
 
@@ -501,6 +589,9 @@
     "Gérant" : {
 
     },
+    "Historique" : {
+
+    },
     "Hors soutien familial" : {
 
     },
@@ -514,6 +605,9 @@
 
     },
     "Impossible de supprimer « %@ »" : {
+
+    },
+    "Informations" : {
 
     },
     "Investi en %@" : {
@@ -536,6 +630,9 @@
 
     },
     "Justificatifs" : {
+
+    },
+    "Justificatifs (%lld)" : {
 
     },
     "L’app contient déjà des données. Une sauvegarde ne peut être restaurée que dans une app vide." : {
@@ -563,6 +660,9 @@
 
     },
     "Le nom est obligatoire." : {
+
+    },
+    "Le propriétaire n’a pas de solde." : {
 
     },
     "Le rôle du propriétaire ne peut pas être changé. Son nom, si." : {
@@ -618,6 +718,9 @@
     },
     "Moi" : {
       "comment" : "Default name of the owner"
+    },
+    "moins %@" : {
+
     },
     "Mois" : {
 
@@ -744,6 +847,9 @@
     "Plantes et animaux" : {
 
     },
+    "plus %@" : {
+
+    },
     "Possible seulement dans une app vide, sans projet, sans écriture et sans autre personne que vous. Le nombre d’éléments trouvés est affiché avant la restauration." : {
 
     },
@@ -783,6 +889,9 @@
     "Reçu (FCFA)" : {
 
     },
+    "Reçu de %@" : {
+
+    },
     "Réglages…" : {
 
     },
@@ -804,16 +913,28 @@
     "Rétablir" : {
 
     },
+    "Retour" : {
+
+    },
     "Rôle" : {
 
     },
     "Saisissez un montant supérieur à zéro." : {
 
     },
+    "Sans justificatif (%lld)" : {
+
+    },
     "Sauvegarde quotidienne" : {
 
     },
     "Service de transfert" : {
+
+    },
+    "Solde actuel : %@" : {
+
+    },
+    "Solde fin de mois : %@" : {
 
     },
     "Soldes au %@" : {
@@ -823,6 +944,9 @@
 
     },
     "Soutien familial" : {
+
+    },
+    "Soutien familial : ce total n’entre pas dans le total investi." : {
 
     },
     "Soutien familial, non investi" : {
@@ -885,6 +1009,9 @@
     "Tout l’argent reçu a été dépensé ou transmis." : {
 
     },
+    "Toutes (%lld)" : {
+
+    },
     "Toutes les dépenses" : {
 
     },
@@ -895,6 +1022,18 @@
 
     },
     "Transfert" : {
+
+    },
+    "Transfert de %@" : {
+
+    },
+    "Transfert, dont %@ de frais" : {
+
+    },
+    "Transferts prévus pour ce projet" : {
+
+    },
+    "Transmis à %@" : {
 
     },
     "Transmis, frais compris" : {
@@ -916,6 +1055,9 @@
         }
       }
     },
+    "Un transfert déplace l’argent, il ne le dépense pas. Seules les dépenses entrent dans le total du projet." : {
+
+    },
     "Une copie complète est écrite une fois par jour quand l’app est ouverte. Les anciennes copies ne sont jamais remplacées ni supprimées. Elles ne sont pas chiffrées." : {
 
     },
@@ -934,6 +1076,19 @@
     },
     "Virement bancaire" : {
 
+    },
+    "Voir la dépense" : {
+
+    },
+    "Voir la dépense du %@, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Voir la dépense du %1$@, %2$@"
+          }
+        }
+      }
     },
     "Vous lui devez" : {
 
