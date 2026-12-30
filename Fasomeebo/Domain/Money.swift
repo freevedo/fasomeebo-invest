@@ -23,7 +23,16 @@ enum Conversion {
     /// Rounded half up to whole francs. Clamped to Int64, so typing an absurd amount cannot
     /// crash the app; Validation rejects it.
     static func xof(fromEuroCents cents: Int64) -> Int64 {
-        var exact = Decimal(cents) * xofPerEuro / 100
+        rounded(Decimal(cents) * xofPerEuro / 100)
+    }
+
+    /// For display only: amounts in euros are never added up.
+    static func euroCents(fromXOF francs: Int64) -> Int64 {
+        rounded(Decimal(francs) * 100 / xofPerEuro)
+    }
+
+    private static func rounded(_ exact: Decimal) -> Int64 {
+        var exact = exact
         var rounded = Decimal()
         NSDecimalRound(&rounded, &exact, 0, .plain)
         let clamped = min(max(rounded, Decimal(Int64.min)), Decimal(Int64.max))

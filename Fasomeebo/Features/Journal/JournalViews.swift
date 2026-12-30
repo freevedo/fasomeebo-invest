@@ -7,8 +7,9 @@ struct JournalList: View {
     @Query private var expenses: [Expense]
 
     var body: some View {
+        let months = JournalMonth.months(transfers, expenses, matching: state.search, filter: state.filter)
         List(selection: $state.entry) {
-            ForEach(JournalMonth.months(transfers, expenses, matching: state.search)) { month in
+            ForEach(months) { month in
                 Section(month.title) {
                     ForEach(month.entries, id: \.self) { EntryRow(entry: $0) }
                 }
@@ -23,6 +24,13 @@ struct JournalList: View {
         } primaryAction: { entries in
             // Double click, or Return.
             state.sheet = entries.first.map(Sheet.editEntry)
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if state.filter.isActive {
+                FilterStrip(
+                    state: state, shownCount: months.reduce(0) { $0 + $1.entries.count },
+                    totalCount: transfers.count + expenses.count)
+            }
         }
         .navigationTitle("Journal")
         .toolbar {
@@ -107,23 +115,21 @@ struct JournalDetail: View {
             }
             .formStyle(.grouped)
         } else if transfers.isEmpty, expenses.isEmpty {
+            NoEntries(state: state, symbol: Destination.journal.symbol)
+        } else if !JournalMonth.months(transfers, expenses, matching: state.search, filter: state.filter).isEmpty {
+            ContentUnavailableView("Aucune opération sélectionnée", systemImage: Destination.journal.symbol)
+        } else if state.filter.isActive {
             ContentUnavailableView {
-                Label("Aucune opération", systemImage: Destination.journal.symbol)
+                Label("Aucun résultat", systemImage: "line.3.horizontal.decrease.circle")
             } description: {
-                Text("Ajoutez l’argent envoyé (transfert) ou dépensé pour un projet (dépense).")
+                Text("Des filtres sont actifs.")
             } actions: {
-                HStack {
-                    Button("Nouveau transfert") { state.sheet = .newTransfer }
-                    Button("Nouvelle dépense") { state.sheet = .newExpense }
-                        .buttonStyle(.borderedProminent)
-                }
+                Button("Effacer les filtres") { state.filter = EntryFilter() }
             }
-        } else if JournalMonth.months(transfers, expenses, matching: state.search).isEmpty {
+        } else {
             ContentUnavailableView(
                 "Aucun résultat pour «\u{00A0}\(state.search)\u{00A0}»", systemImage: "magnifyingglass",
                 description: Text("Vérifiez l’orthographe ou lancez une nouvelle recherche."))
-        } else {
-            ContentUnavailableView("Aucune opération sélectionnée", systemImage: Destination.journal.symbol)
         }
     }
 }

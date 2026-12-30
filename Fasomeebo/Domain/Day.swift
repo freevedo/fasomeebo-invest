@@ -27,6 +27,14 @@ struct Day: Hashable, Comparable {
     /// "2027-01-15"
     var iso: String { String(format: "%04d-%02d-%02d", rawValue / 10_000, rawValue / 100 % 100, rawValue % 100) }
 
+    /// yyyymm
+    var month: Int { rawValue / 100 }
+
+    func startOfMonth(monthsBack: Int = 0) -> Day {
+        let months = rawValue / 10_000 * 12 + rawValue / 100 % 100 - 1 - monthsBack
+        return Day(rawValue: (months / 12 * 100 + months % 12 + 1) * 100 + 1)!
+    }
+
     static func < (lhs: Day, rhs: Day) -> Bool { lhs.rawValue < rhs.rawValue }
 
     /// Always Gregorian, whatever calendar the Mac is set to.

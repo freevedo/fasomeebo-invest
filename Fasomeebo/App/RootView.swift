@@ -2,36 +2,38 @@ import SwiftUI
 
 struct RootView: View {
     @Bindable var state: AppState
+    @FocusState private var isSidebarFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
-            NavigationSplitView {
-                List(Destination.allCases, id: \.self, selection: $state.destination) { destination in
-                    Label(destination.label, systemImage: destination.symbol)
+            if state.destination == .overview {
+                // The overview needs the full width: no middle column.
+                NavigationSplitView {
+                    sidebar
+                } detail: {
+                    OverviewView(state: state)
                 }
-                .navigationSplitViewColumnWidth(min: 160, ideal: 190)
-            } content: {
-                Group {
-                    switch state.destination {
-                    case .projects: ProjectList(state: state)
-                    case .people: PeopleList(state: state)
-                    case .journal: JournalList(state: state)
-                    case .overview, nil: Color.clear.navigationTitle(state.destination?.label ?? "")
+            } else {
+                NavigationSplitView {
+                    sidebar
+                } content: {
+                    Group {
+                        switch state.destination {
+                        case .projects: ProjectList(state: state)
+                        case .people: PeopleList(state: state)
+                        case .journal: JournalList(state: state)
+                        case .overview, nil: Color.clear
+                        }
                     }
-                }
-                .navigationSplitViewColumnWidth(
-                    min: state.destination == .journal ? 320 : 240, ideal: state.destination == .journal ? 350 : 290)
-            } detail: {
-                switch state.destination {
-                case .projects: ProjectDetail(state: state)
-                case .people: PersonDetail(state: state)
-                case .journal: JournalDetail(state: state)
-                // Placeholder until T9.
-                case .overview:
-                    ContentUnavailableView(
-                        "Bientôt disponible", systemImage: "clock",
-                        description: Text("Cet écran arrive dans une prochaine version."))
-                case nil: Color.clear
+                    .navigationSplitViewColumnWidth(
+                        min: state.destination == .journal ? 320 : 240, ideal: state.destination == .journal ? 350 : 290)
+                } detail: {
+                    switch state.destination {
+                    case .projects: ProjectDetail(state: state)
+                    case .people: PersonDetail(state: state)
+                    case .journal: JournalDetail(state: state)
+                    case .overview, nil: Color.clear
+                    }
                 }
             }
             BackupFailureBanner(backup: state.backup)
@@ -50,5 +52,19 @@ struct RootView: View {
             }
         }
         .deleteAlerts(state)
+        .onChange(of: state.destination) { old, new in
+            // The sidebar is rebuilt with the layout: keep the arrow keys working in it.
+            guard old == .overview || new == .overview, !state.isSearching else { return }
+            // Once the new sidebar is there.
+            DispatchQueue.main.async { isSidebarFocused = true }
+        }
+    }
+
+    private var sidebar: some View {
+        List(Destination.allCases, id: \.self, selection: $state.destination) { destination in
+            Label(destination.label, systemImage: destination.symbol)
+        }
+        .focused($isSidebarFocused)
+        .navigationSplitViewColumnWidth(min: 160, ideal: 190)
     }
 }

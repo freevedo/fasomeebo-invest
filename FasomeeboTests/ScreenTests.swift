@@ -82,10 +82,59 @@ struct ScreenTests {
         #expect(Day(day.date) == day)
     }
 
+    @Test func filterHidesJournalEntriesAndGivesWayToASelectedOne() throws {
+        let owner = try state.repository.seedOwner()
+        let awa = try state.repository.addPerson(name: "Awa", role: .family)
+        let verger = try project("Verger"), other = try project("Autre")
+        let transfer = try state.repository.save(TransferFields(
+            day: day, sender: owner, recipient: awa, amount: Money(minor: 5, currency: .xof), receivedXOF: 5,
+            intendedProject: verger), today: day)
+        let expense = try state.repository.save(
+            ExpenseFields(day: day, amountXOF: 3, project: verger, payer: awa, category: .labour), today: day)
+        func listed() -> [JournalEntry] {
+            JournalMonth.months([transfer], [expense], matching: "", filter: state.filter).flatMap(\.entries)
+        }
+        state.select(.transfer(transfer))
+        state.filter.personID = awa.id
+        #expect(listed().count == 2 && state.entry == .transfer(transfer))
+
+        // Transfers belong to no project, not even the intended one.
+        state.filter.projectID = verger.id
+        #expect(listed() == [.expense(expense)] && state.entry == nil)
+
+        state.select(.transfer(transfer))
+        #expect(!state.filter.isActive && state.entry == .transfer(transfer))
+
+        state.filter.projectID = other.id
+        state.delete(.project(other))
+        #expect(!state.filter.isActive)
+    }
+
+    @Test func projectColoursFollowTheOrderOfCreation() throws {
+        var all = [try project("Aide", investment: false)]
+        for index in 0..<6 {
+            let added = try project("\(9 - index)")
+            added.createdAt = Date(timeIntervalSinceReferenceDate: Double(index))
+            all.append(added)
+        }
+        let slots = ProjectColors(all.reversed()).slots
+        #expect(all.map { slots[$0.id] } == [nil, 0, 1, 2, 3, 4, nil])
+    }
+
+    @Test func axisLabelsStayShort() {
+        let francs = AmountStyle(currency: .xof), euros = AmountStyle(currency: .eur)
+        #expect(francs.axis(1_500_000, max: 2_000_000) == "1,5\u{00A0}M\u{00A0}FCFA")
+        #expect(francs.axis(0, max: 2_000_000) == "0\u{00A0}FCFA")
+        #expect(francs.axis(800_000, max: 800_000) == "800\u{202F}000\u{00A0}FCFA")
+        #expect(euros.axis(1_000_000, max: 1_500_000) == "10\u{202F}000\u{00A0}€")
+        #expect(euros.text(327_979) == "500,00\u{00A0}€")
+    }
+
     @Test func everySymbolExists() {
         let symbols = Destination.allCases.map(\.symbol) + ProjectKind.allCases.map(\.symbol)
             + ProjectStatus.allCases.map(\.symbol)
-            + ["archivebox", "arrow.uturn.backward", "exclamationmark.circle", "lock.fill", "person.crop.circle"]
+            + ["archivebox", "arrow.uturn.backward", "exclamationmark.circle", "lock.fill", "person.crop.circle",
+               "chart.bar", "line.3.horizontal.decrease.circle", "line.3.horizontal.decrease.circle.fill"]
         for symbol in symbols {
             #expect(NSImage(systemSymbolName: symbol, accessibilityDescription: nil) != nil, "\(symbol)")
         }

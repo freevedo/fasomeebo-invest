@@ -55,6 +55,15 @@ enum JournalEntry: Hashable {
         return Money(minor: transfer.amountMinor, currency: .eur)
     }
 
+    func passes(_ filter: EntryFilter) -> Bool {
+        switch self {
+        case .transfer(let transfer):
+            filter.includes(day: transfer.day, projectID: nil, people: [transfer.sender?.id, transfer.recipient?.id])
+        case .expense(let expense):
+            filter.includes(day: expense.day, projectID: expense.project?.id, people: [expense.payer?.id])
+        }
+    }
+
     /// Every word must be found, whatever its accents and capitals; or the whole search is part of an amount.
     func matches(_ search: String) -> Bool {
         let words = Self.folded(search).split(whereSeparator: \.isWhitespace)
@@ -96,9 +105,11 @@ struct JournalMonth: Identifiable {
         return title.prefix(1).uppercased() + title.dropFirst()
     }
 
-    static func months(_ transfers: [Transfer], _ expenses: [Expense], matching search: String) -> [JournalMonth] {
+    static func months(
+        _ transfers: [Transfer], _ expenses: [Expense], matching search: String, filter: EntryFilter = EntryFilter()
+    ) -> [JournalMonth] {
         let entries = (transfers.map(JournalEntry.transfer) + expenses.map(JournalEntry.expense))
-            .filter { $0.matches(search) }
+            .filter { $0.passes(filter) && $0.matches(search) }
             .sorted { ($0.day, $0.createdAt) > ($1.day, $1.createdAt) }
         return Dictionary(grouping: entries) { $0.day / 100 }
             .map { JournalMonth(id: $0.key, entries: $0.value) }

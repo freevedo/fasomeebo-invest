@@ -10,6 +10,16 @@
     "(aucune autre personne)" : {
 
     },
+    "%@ – %@ dus" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ – %2$@ dus"
+          }
+        }
+      }
+    },
     "%@ · %@ %@" : {
       "localizations" : {
         "fr" : {
@@ -46,6 +56,16 @@
     "%@ · Archivé(e)" : {
 
     },
+    "%@ · payé par %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · payé par %2$@"
+          }
+        }
+      }
+    },
     "%@ (archivé(e))" : {
 
     },
@@ -62,6 +82,36 @@
         }
       }
     },
+    "%@ sur %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ sur %2$lld"
+          }
+        }
+      }
+    },
+    "%@ sur %lld, dépenses seulement" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ sur %2$lld, dépenses seulement"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
     "%@, %@, %@. Cette action est définitive." : {
       "localizations" : {
         "fr" : {
@@ -71,6 +121,25 @@
           }
         }
       }
+    },
+    "%@. Total du mois : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. Total du mois : %2$@"
+          }
+        }
+      }
+    },
+    "%lld opération" : {
+
+    },
+    "%lld opérations" : {
+
+    },
+    "12 derniers mois" : {
+
     },
     "À" : {
 
@@ -105,6 +174,15 @@
     "Archivés" : {
 
     },
+    "Au" : {
+
+    },
+    "Au %@" : {
+
+    },
+    "Au %@ · tous projets" : {
+
+    },
     "Aucun" : {
 
     },
@@ -117,10 +195,22 @@
     "Aucun projet sélectionné" : {
 
     },
+    "Aucun résultat" : {
+
+    },
     "Aucun résultat pour « %@ »" : {
 
     },
     "Aucune" : {
+
+    },
+    "Aucune dépense d’investissement" : {
+
+    },
+    "Aucune dépense pour ces filtres" : {
+
+    },
+    "Aucune dépense pour l’instant" : {
 
     },
     "Aucune opération" : {
@@ -135,10 +225,10 @@
     "Autre" : {
 
     },
-    "Autres actions" : {
+    "Autres" : {
 
     },
-    "Bientôt disponible" : {
+    "Autres actions" : {
 
     },
     "Calculé : 1 € = 655,957 FCFA" : {
@@ -150,16 +240,32 @@
     "Ce dossier n’est pas une sauvegarde. Choisissez un dossier dont le nom commence par Fasomeebo, suivi d’une date." : {
 
     },
+    "Ce jour" : {
+
+    },
+    "Ce jour : %@. Total investi : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ce jour : %1$@. Total investi : %2$@"
+          }
+        }
+      }
+    },
+    "Ce mois-ci" : {
+
+    },
     "Ce montant est trop élevé. Vérifiez les zéros." : {
 
     },
     "Ce projet est archivé" : {
 
     },
-    "Cet écran arrive dans une prochaine version." : {
+    "Cette action est définitive." : {
 
     },
-    "Cette action est définitive." : {
+    "Cette année" : {
 
     },
     "Cette personne est archivée" : {
@@ -192,6 +298,9 @@
     "Choisissez un projet." : {
 
     },
+    "Combien ai-je investi, et à quelle vitesse ?" : {
+
+    },
     "Compte comme investissement" : {
 
     },
@@ -222,7 +331,22 @@
     "Dépensé" : {
 
     },
+    "Dépenses d’investissement cumulées" : {
+
+    },
+    "Dépenses d’investissement par mois" : {
+
+    },
+    "Depuis le début" : {
+
+    },
+    "Dernier mois de la période" : {
+
+    },
     "Dernière sauvegarde" : {
+
+    },
+    "Des filtres sont actifs." : {
 
     },
     "Des transferts ou des dépenses y sont rattachés." : {
@@ -240,16 +364,57 @@
     "Détails" : {
 
     },
+    "Détenu par %@" : {
+
+    },
+    "Détenu par les autres" : {
+
+    },
     "Détient" : {
 
     },
     "Devise" : {
 
     },
+    "Devise des montants de cet écran" : {
+
+    },
     "Dossier" : {
 
     },
+    "Du" : {
+
+    },
+    "Du %@ au %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Du %1$@ au %2$@"
+          }
+        }
+      }
+    },
+    "Du %@ au %@. Total : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Du %1$@ au %2$@. Total : %3$@"
+          }
+        }
+      }
+    },
+    "Dû à %@" : {
+
+    },
     "Écrit la même copie dans le dossier de votre choix, avec des tableaux CSV pour Excel ou Numbers." : {
+
+    },
+    "Effacer" : {
+
+    },
+    "Effacer les filtres" : {
 
     },
     "Élevage" : {
@@ -318,7 +483,13 @@
     "Frais (%@)" : {
 
     },
+    "Frais payés" : {
+
+    },
     "Gérant" : {
+
+    },
+    "Hors soutien familial" : {
 
     },
     "Identique au montant envoyé" : {
@@ -333,13 +504,29 @@
     "Impossible de supprimer « %@ »" : {
 
     },
+    "Investi en %@" : {
+
+    },
     "Investissements" : {
 
+    },
+    "Investissements : %@. Soutien familial, non investi : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Investissements : %1$@. Soutien familial, non investi : %2$@"
+          }
+        }
+      }
     },
     "Journal" : {
 
     },
     "L’app contient déjà des données. Une sauvegarde ne peut être restaurée que dans une app vide." : {
+
+    },
+    "L’argent envoyé compte comme investi une fois dépensé pour un projet." : {
 
     },
     "L’expéditeur et le destinataire doivent être différents." : {
@@ -364,6 +551,12 @@
 
     },
     "Le rôle du propriétaire ne peut pas être changé. Son nom, si." : {
+
+    },
+    "Le solde ne concerne que les autres personnes." : {
+
+    },
+    "Le soutien familial n’est pas compté comme investi." : {
 
     },
     "Les frais ne peuvent pas être négatifs." : {
@@ -405,8 +598,27 @@
     "Modifier le transfert" : {
 
     },
+    "Modifiez ou effacez les filtres." : {
+
+    },
     "Moi" : {
       "comment" : "Default name of the owner"
+    },
+    "Mois" : {
+
+    },
+    "Mois en cours" : {
+
+    },
+    "Mois le plus élevé : %@, %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mois le plus élevé : %1$@, %2$@"
+          }
+        }
+      }
     },
     "Montant" : {
 
@@ -421,6 +633,9 @@
 
     },
     "Moyen" : {
+
+    },
+    "Ni investis, ni détenus" : {
 
     },
     "Nom" : {
@@ -462,10 +677,34 @@
     "OK" : {
 
     },
+    "Où va l’argent ?" : {
+
+    },
     "Oui" : {
 
     },
+    "Par %@, sur ses envois" : {
+
+    },
+    "Par catégorie, dans %@" : {
+
+    },
     "Payé par" : {
+
+    },
+    "Payé par %@" : {
+
+    },
+    "Période" : {
+
+    },
+    "Personnalisée…" : {
+
+    },
+    "Personne" : {
+
+    },
+    "Personne ne détient d’argent" : {
 
     },
     "Personnes" : {
@@ -508,6 +747,12 @@
     "Propriétaire" : {
 
     },
+    "Quand ai-je investi ?" : {
+
+    },
+    "Qui détient encore de l’argent ?" : {
+
+    },
     "Rechercher" : {
 
     },
@@ -521,6 +766,9 @@
 
     },
     "Réglages…" : {
+
+    },
+    "Regrouper par" : {
 
     },
     "Restauration" : {
@@ -550,7 +798,16 @@
     "Service de transfert" : {
 
     },
+    "Soldes au %@" : {
+
+    },
+    "Soldes au %@ · tous projets" : {
+
+    },
     "Soutien familial" : {
+
+    },
+    "Soutien familial, non investi" : {
 
     },
     "Statut" : {
@@ -580,6 +837,12 @@
     "Terrain" : {
 
     },
+    "Total" : {
+
+    },
+    "Total : %@" : {
+
+    },
     "Total dépensé" : {
 
     },
@@ -587,6 +850,24 @@
 
     },
     "Total investi" : {
+
+    },
+    "Tous les projets" : {
+
+    },
+    "Tous projets" : {
+
+    },
+    "Tout l’argent reçu a été dépensé ou transmis." : {
+
+    },
+    "Toutes les dépenses" : {
+
+    },
+    "Toutes les périodes" : {
+
+    },
+    "Toutes les personnes" : {
 
     },
     "Transfert" : {
@@ -633,7 +914,16 @@
     "Vous lui devez" : {
 
     },
+    "Vous lui devez %@" : {
+
+    },
+    "Vous n’avez pas de solde" : {
+
+    },
     "Vue d’ensemble" : {
+
+    },
+    "Zéro" : {
 
     }
   },
