@@ -26,4 +26,5 @@ struct ExpenseEntry: Identifiable, Hashable {
     var projectID: UUID?
     var payerID: UUID?
     var isInvestment: Bool
+    var category = ExpenseCategory.other
 }

@@ -30,7 +30,7 @@ struct FasomeeboApp: App {
                     description: Text(error.localizedDescription))
             }
         }
-        .defaultSize(width: 1120, height: 640)
+        .defaultSize(width: 1200, height: 800)
         .commands {
             if case .success(let state) = state { AppCommands(state: state) }
         }

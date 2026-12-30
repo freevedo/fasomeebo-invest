@@ -415,14 +415,15 @@ extension ExpenseEntry {
     init(_ fields: ExpenseFields, id: UUID) {
         self.init(
             id: id, day: fields.day, amountXOF: fields.amountXOF, projectID: fields.project?.id,
-            payerID: fields.payer?.id, isInvestment: fields.project?.isInvestment ?? false)
+            payerID: fields.payer?.id, isInvestment: fields.project?.isInvestment ?? false, category: fields.category)
     }
 
     init(_ expense: Expense) throws {
         guard let day = Day(rawValue: expense.day) else { throw UnreadableEntry(id: expense.id) }
         self.init(
             id: expense.id, day: day, amountXOF: expense.amountXOF, projectID: expense.project?.id,
-            payerID: expense.payer?.id, isInvestment: expense.project?.isInvestment ?? false)
+            payerID: expense.payer?.id, isInvestment: expense.project?.isInvestment ?? false,
+            category: expense.category)
     }
 }
 

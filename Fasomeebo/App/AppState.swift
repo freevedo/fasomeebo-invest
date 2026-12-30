@@ -52,7 +52,7 @@ final class AppState {
     let repository: Repository
     let backup: Backup
 
-    var destination: Destination? = .projects
+    var destination: Destination? = .overview
     var project: Project?
     var person: Person?
     var entry: JournalEntry?
@@ -65,6 +65,10 @@ final class AppState {
     /// Filters the journal. An entry it hides is deselected.
     var search = "" {
         didSet { if entry?.matches(search) == false { entry = nil } }
+    }
+    /// Applies to the overview and the journal. Off each time the app opens.
+    var filter = EntryFilter() {
+        didSet { if entry?.passes(filter) == false { entry = nil } }
     }
     var showsArchived = false {
         didSet { if !showsArchived { deselectArchived() } }
@@ -91,6 +95,7 @@ final class AppState {
     func select(_ entry: JournalEntry) {
         destination = .journal
         if !entry.matches(search) { search = "" }
+        if !entry.passes(filter) { filter = EntryFilter() }
         self.entry = entry
     }
 
@@ -110,9 +115,11 @@ final class AppState {
         switch record {
         case .project(let project):
             if self.project == project { self.project = nil }
+            if filter.projectID == project.id { filter.projectID = nil }
             attempt { try repository.delete(project) }
         case .person(let person):
             if self.person == person { self.person = nil }
+            if filter.personID == person.id { filter.personID = nil }
             attempt { try repository.delete(person) }
         }
     }
