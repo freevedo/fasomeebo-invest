@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.7.0 (2026-12-30)
+
+### Features
+
+- Attach receipts to transfers and expenses
+  ([#8](https://github.com/freevedo/fasomeebo-invest/pull/8),
+  [`d5f67f3`](https://github.com/freevedo/fasomeebo-invest/commit/d5f67f36caea46b3fd1f7430aa833118fdbc4b02))
+
+
 ## v0.6.0 (2026-12-30)
 
 ### Features
