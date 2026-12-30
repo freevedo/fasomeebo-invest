@@ -29,7 +29,11 @@ enum Balances {
 
     /// Expenses on investment projects. Transfers never count.
     static func invested(_ expenses: [ExpenseEntry]) -> Int64 {
-        expenses.filter(\.isInvestment).reduce(0) { $0 + $1.amountXOF }
+        spent(expenses.filter(\.isInvestment))
+    }
+
+    static func spent(_ expenses: [ExpenseEntry]) -> Int64 {
+        expenses.reduce(0) { $0 + $1.amountXOF }
     }
 
     static func fees(_ transfers: [TransferEntry]) -> Int64 {

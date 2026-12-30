@@ -7,10 +7,12 @@ A local-only Mac app that tracks money sent to and spent on investments in Burki
 Needs macOS 14 or later and Xcode 27.
 
 ```sh
-xcodebuild -scheme Fasomeebo -destination 'platform=macOS' -derivedDataPath .derivedData build test
+xcodebuild -scheme Fasomeebo -destination 'platform=macOS' -derivedDataPath .derivedData -only-testing:FasomeeboTests build test
 ./scripts/build-macos.sh                 # dist/Fasomeebo-<version>-<arch>.dmg
 ./scripts/build-macos.sh --arch x86_64
 ```
+
+CI also runs the UI tests in `FasomeeboUITests`. To run them locally, drop `-only-testing`: macOS asks for your password, and the test then drives the mouse and keyboard.
 
 The build script fails if the app is not sandboxed or has a network entitlement.
 

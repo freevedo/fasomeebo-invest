@@ -7,8 +7,9 @@ struct FasomeeboApp: App {
 
     init() {
         state = Result {
-            // The unit tests are hosted by the app: they must never open the real database.
+            // Unit tests are hosted by the app and UI tests launch it: they must never open the real database.
             let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+                || ProcessInfo.processInfo.arguments.contains("--in-memory")
             return try AppState(isTesting ? Store.inMemory() : Store.onDisk())
         }
     }

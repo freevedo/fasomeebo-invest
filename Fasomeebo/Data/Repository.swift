@@ -311,3 +311,19 @@ extension ExpenseEntry {
             payerID: expense.payer?.id, isInvestment: expense.project?.isInvestment ?? false)
     }
 }
+
+/// Totals over stored entries. Nil when an entry cannot be read: no figure is better than a wrong one.
+extension Balances {
+    static func byPerson(
+        _ transfers: [Transfer], _ expenses: [Expense], people: [Person]
+    ) -> [UUID: PersonBalance]? {
+        guard let owner = people.first(where: { $0.role == .owner }),
+              let transfers = try? transfers.map(TransferEntry.init),
+              let expenses = try? expenses.map(ExpenseEntry.init) else { return nil }
+        return byPerson(transfers: transfers, expenses: expenses, ownerID: owner.id)
+    }
+
+    static func spent(on project: Project, _ expenses: [Expense]) -> Int64? {
+        (try? expenses.filter { $0.project == project }.map(ExpenseEntry.init)).map(spent)
+    }
+}
