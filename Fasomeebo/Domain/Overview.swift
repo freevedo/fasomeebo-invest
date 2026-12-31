@@ -36,6 +36,9 @@ struct Overview {
     let cumulative: [Point]
     /// Every month of the period, empty ones included.
     let months: [Month]
+    /// The route of the money, with the smallest people and projects together, then with everyone.
+    let flow: Flow
+    let fullFlow: Flow
 
     var lastMonth: Int { days.upperBound.month }
     var heldXOF: Int64 { balances.reduce(0) { $0 + max($1.balance.heldXOF, 0) } }
@@ -75,6 +78,14 @@ struct Overview {
         }
 
         months = Self.months(investments, days: days)
+
+        func flow(isGrouped: Bool) -> Flow {
+            Flow(
+                transfers: transfers, expenses: expenses, spending: kept, ownerID: ownerID, filter: filter, days: days,
+                isGrouped: isGrouped)
+        }
+        self.flow = flow(isGrouped: true)
+        fullFlow = flow(isGrouped: false)
     }
 
     /// Every month of these days, empty ones included.

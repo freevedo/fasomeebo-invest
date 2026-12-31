@@ -77,6 +77,7 @@ struct OverviewContent: View {
     let style: AmountStyle
     let isWide: Bool
     @State private var grouping = Grouping.project
+    @State private var isFlowList = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -91,6 +92,7 @@ struct OverviewContent: View {
                 spendingCard.zIndex(1)
                 balancesCard
             }
+            flowCard
         }
     }
 
@@ -216,6 +218,57 @@ struct OverviewContent: View {
         }
     }
 
+    private var flowCard: some View {
+        ChartCard(
+            title: "Quel chemin prend l’argent\u{00A0}?", subtitle: flowSubtitle,
+            summary: "Investi\u{00A0}: \(style.spoken(overview.investedXOF)). Soutien familial\u{00A0}: \(style.spoken(Balances.spent(overview.support)))"
+        ) {
+            VStack(alignment: .leading, spacing: 8) {
+                if overview.flow.isEmpty {
+                    if overview.flow.returnedXOF > 0 {
+                        EmptyChart(title: "Aucun envoi ni dépense", message: "Modifiez ou effacez les filtres.", symbol: "arrow.triangle.branch")
+                    } else {
+                        EmptyChart(title: "Aucune opération pour ces filtres", message: "Modifiez ou effacez les filtres.", symbol: "arrow.triangle.branch")
+                    }
+                } else if isFlowList {
+                    FlowList(names: names(overview.fullFlow), style: style, isWide: isWide)
+                } else {
+                    FlowChart(names: names(overview.flow), fullNames: names(overview.fullFlow), style: style, isNarrow: !isWide)
+                }
+                if overview.flow.returnedXOF > 0 {
+                    let names = names(overview.flow)
+                    Text("Reçu en retour\u{00A0}: \(style.text(overview.flow.returnedXOF)) (\(overview.flow.returnedBy.map(names.person).joined(separator: ", ")))")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } accessory: {
+            if !overview.flow.isEmpty {
+                Picker("Présentation", selection: $isFlowList) {
+                    Text("Schéma").tag(false)
+                    Text("Liste").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+            }
+        }
+    }
+
+    private func names(_ flow: Flow) -> FlowNames {
+        FlowNames(flow: flow, people: people, projects: projects, filter: filter, days: overview.days, colors: colors)
+    }
+
+    private var flowSubtitle: String {
+        if let project = filter.projectID {
+            return byPayer(String(localized: "Dépenses par payeur, dans \(name(project)) · un transfert n’a pas de projet"))
+        }
+        let text = filter.period == .all
+            ? String(localized: "Transferts et dépenses, depuis le début")
+            : String(localized: "Transferts et dépenses, du \(shortDate(overview.days.lowerBound)) au \(shortDate(overview.days.upperBound))")
+        return payer.map { "\(text) · \($0)" } ?? text
+    }
+
     @ViewBuilder private var emptyExpenses: some View {
         if filter.isActive {
             EmptyChart(title: "Aucune dépense pour ces filtres", message: "Modifiez ou effacez les filtres.")
@@ -292,15 +345,7 @@ struct OverviewContent: View {
                 amountText: isOwed ? String(localized: "Vous lui devez \(style.text(-held))") : style.text(held),
                 spoken: isOwed ? String(localized: "Vous lui devez \(style.spoken(-held))") : style.spoken(held),
                 color: ProjectColors.neutral,
-                detail: ChartDetail(
-                    title: name,
-                    lines: [
-                        .init(label: String(localized: "Reçu"), amount: style.text(balance.receivedXOF)),
-                        .init(label: String(localized: "Transmis, frais compris"), amount: style.text(balance.passedOnXOF)),
-                        .init(label: String(localized: "Dépensé"), amount: style.text(balance.spentXOF)),
-                    ],
-                    totalLabel: isOwed ? String(localized: "Vous lui devez") : String(localized: "Détient"),
-                    total: style.text(abs(held))))
+                detail: .balance(name, balance, style))
         }
     }
 
@@ -367,10 +412,11 @@ private extension ChartCard where Accessory == EmptyView {
 private struct EmptyChart: View {
     let title: LocalizedStringKey
     let message: LocalizedStringKey
+    var symbol = "chart.bar"
 
     var body: some View {
         VStack(spacing: 4) {
-            Image(systemName: "chart.bar").font(.title2).foregroundStyle(.secondary).accessibilityHidden(true)
+            Image(systemName: symbol).font(.title2).foregroundStyle(.secondary).accessibilityHidden(true)
             Text(title).fontWeight(.semibold)
             Text(message).font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }

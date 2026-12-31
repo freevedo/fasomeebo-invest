@@ -108,6 +108,16 @@
         }
       }
     },
+    "%@ vers %@ : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ vers %2$@ : %3$@"
+          }
+        }
+      }
+    },
     "%@, %@" : {
       "localizations" : {
         "fr" : {
@@ -127,6 +137,9 @@
           }
         }
       }
+    },
+    "%@, soutien familial" : {
+
     },
     "%@. Total du mois : %@" : {
       "localizations" : {
@@ -246,6 +259,9 @@
     "Archivés" : {
 
     },
+    "Arrondi de la conversion" : {
+
+    },
     "Au" : {
 
     },
@@ -259,6 +275,9 @@
 
     },
     "Aucun dossier choisi" : {
+
+    },
+    "Aucun envoi ni dépense" : {
 
     },
     "Aucun justificatif. Ouvrez une dépense pour lui en ajouter un." : {
@@ -294,6 +313,9 @@
     "Aucune opération" : {
 
     },
+    "Aucune opération pour ces filtres" : {
+
+    },
     "Aucune opération sélectionnée" : {
 
     },
@@ -307,6 +329,21 @@
 
     },
     "Autres actions" : {
+
+    },
+    "Autres personnes (%lld)" : {
+
+    },
+    "Autres projets (%lld)" : {
+
+    },
+    "Autres soutiens (%lld)" : {
+
+    },
+    "Avancé, dû à %@" : {
+
+    },
+    "Avancé, dû à %lld personnes" : {
 
     },
     "Calculé : 1 € = 655,957 FCFA" : {
@@ -355,6 +392,9 @@
     "Cette sauvegarde vient d’une version plus récente de l’app. Mettez l’app à jour." : {
 
     },
+    "Chemin de l’argent" : {
+
+    },
     "Choisir" : {
 
     },
@@ -400,6 +440,9 @@
     "Début" : {
 
     },
+    "Déjà dû au %@" : {
+
+    },
     "Démarches administratives" : {
 
     },
@@ -437,6 +480,9 @@
         }
       }
     },
+    "Dépenses par payeur, dans %@ · un transfert n’a pas de projet" : {
+
+    },
     "Depuis le début" : {
 
     },
@@ -459,6 +505,9 @@
 
     },
     "Désactivez pour le soutien familial : le projet reste dans la liste, mais n’entre pas dans le total investi." : {
+
+    },
+    "Destination" : {
 
     },
     "Détails" : {
@@ -535,6 +584,9 @@
     "En pause" : {
 
     },
+    "Encore détenu" : {
+
+    },
     "Enregistrer" : {
 
     },
@@ -548,6 +600,9 @@
 
     },
     "Entreprise" : {
+
+    },
+    "Envoyé à %@" : {
 
     },
     "Épargne" : {
@@ -586,10 +641,16 @@
     "Frais payés" : {
 
     },
+    "Gain de transfert" : {
+
+    },
     "Gérant" : {
 
     },
     "Historique" : {
+
+    },
+    "Hors projets" : {
 
     },
     "Hors soutien familial" : {
@@ -609,6 +670,16 @@
     },
     "Informations" : {
 
+    },
+    "Investi : %@. Soutien familial : %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Investi : %1$@. Soutien familial : %2$@"
+          }
+        }
+      }
     },
     "Investi en %@" : {
 
@@ -684,6 +755,9 @@
 
     },
     "Lieu" : {
+
+    },
+    "Liste" : {
 
     },
     "Main-d’œuvre" : {
@@ -795,6 +869,9 @@
     "OK" : {
 
     },
+    "Origine" : {
+
+    },
     "Où va l’argent ?" : {
 
     },
@@ -811,6 +888,9 @@
 
     },
     "Payé par %@" : {
+
+    },
+    "Perdu en route" : {
 
     },
     "Période" : {
@@ -853,6 +933,9 @@
     "Possible seulement dans une app vide, sans projet, sans écriture et sans autre personne que vous. Le nombre d’éléments trouvés est affiché avant la restauration." : {
 
     },
+    "Présentation" : {
+
+    },
     "Prévu" : {
 
     },
@@ -874,6 +957,9 @@
     "Quand ai-je investi ?" : {
 
     },
+    "Quel chemin prend l’argent ?" : {
+
+    },
     "Qui détient encore de l’argent ?" : {
 
     },
@@ -892,10 +978,29 @@
     "Reçu de %@" : {
 
     },
+    "Reçu en retour : %@ (%@)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reçu en retour : %1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "Réglages…" : {
 
     },
     "Regrouper par" : {
+
+    },
+    "Remis à %@" : {
+
+    },
+    "Remis ensuite à" : {
+
+    },
+    "Rendu à %@" : {
 
     },
     "Restauration" : {
@@ -928,10 +1033,16 @@
     "Sauvegarde quotidienne" : {
 
     },
+    "Schéma" : {
+
+    },
     "Service de transfert" : {
 
     },
     "Solde actuel : %@" : {
+
+    },
+    "Solde au %@" : {
 
     },
     "Solde fin de mois : %@" : {
@@ -941,6 +1052,9 @@
 
     },
     "Soldes au %@ · tous projets" : {
+
+    },
+    "soutien familial" : {
 
     },
     "Soutien familial" : {
@@ -1030,7 +1144,23 @@
     "Transfert, dont %@ de frais" : {
 
     },
+    "Transferts et dépenses, depuis le début" : {
+
+    },
+    "Transferts et dépenses, du %@ au %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Transferts et dépenses, du %1$@ au %2$@"
+          }
+        }
+      }
+    },
     "Transferts prévus pour ce projet" : {
+
+    },
+    "Transmis" : {
 
     },
     "Transmis à %@" : {
