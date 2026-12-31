@@ -11,6 +11,7 @@
 - **Export**: the same folder, written on demand anywhere.
 - **Restore**: loading a backup into an app that holds nothing but the owner.
 - **Receipt** (`Attachment` in code): a photo or PDF that proves a transfer or an expense.
+- **Flow**: the route of the money, from the owner through the people who hold it to the projects. For each person: opening balance + received + owed at the end = spent + passed on + still held + already owed at the start. A transfer has no project, so with a project filter only the payers are shown.
 - **Filter**: period, project and person, applied to the overview and the journal. A balance is the one on the last day of the period, and ignores the project. The page of a project or a person always shows everything.
 - **Invested**: the sum of expenses on investment projects. Transfers never count.
 - **Balance held**: money a person received and has not yet spent or passed on, in XOF. Negative means the owner owes that person. The owner has no balance.
