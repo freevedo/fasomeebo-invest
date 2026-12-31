@@ -52,9 +52,17 @@ final class AppState {
     let repository: Repository
     let backup: Backup
 
-    var destination: Destination? = .overview
-    var project: Project?
-    var person: Person?
+    var destination: Destination? = .overview {
+        didSet { if destination != oldValue { opened = [] } }
+    }
+    var project: Project? {
+        didSet { if project != oldValue { opened = [] } }
+    }
+    var person: Person? {
+        didSet { if person != oldValue { opened = [] } }
+    }
+    /// The entry opened from the page of a project or a person, if any.
+    var opened: [JournalEntry] = []
     var entry: JournalEntry?
     var sheet: Sheet?
     /// The record whose deletion was asked for, until the alert is answered.
@@ -127,6 +135,7 @@ final class AppState {
     func delete(_ entry: JournalEntry) {
         deletingEntry = nil
         if self.entry == entry { self.entry = nil }
+        opened.removeAll { $0 == entry }
         attempt {
             switch entry {
             case .transfer(let transfer): try repository.delete(transfer)

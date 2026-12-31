@@ -159,32 +159,38 @@ struct MonthlyChart: View {
         var color: Color
     }
 
-    let overview: Overview
+    /// Every month to show, without a gap.
+    let months: [Overview.Month]
     let style: AmountStyle
     /// In the order of their colours.
     let series: [Series]
     let seriesID: (UUID?) -> Int
+    var showsLegend = true
     @State private var hovered: Int?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             chart
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .leading)], alignment: .leading, spacing: 4) {
-                ForEach(series) { series in
-                    HStack(spacing: 6) {
-                        RoundedRectangle(cornerRadius: 2).fill(series.color).frame(width: 10, height: 10)
-                        Text(series.name).font(.callout).lineLimit(1)
-                    }
-                }
-            }
-            .accessibilityHidden(true)
+            if showsLegend { legend }
         }
     }
 
+    private var legend: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .leading)], alignment: .leading, spacing: 4) {
+            ForEach(series) { series in
+                HStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 2).fill(series.color).frame(width: 10, height: 10)
+                    Text(series.name).font(.callout).lineLimit(1)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
     private var chart: some View {
-        let maximum = Int(style.minor(overview.months.map(\.totalXOF).max() ?? 0))
+        let maximum = Int(style.minor(months.map(\.totalXOF).max() ?? 0))
         return Chart {
-            ForEach(overview.months.filter { $0.totalXOF > 0 }, id: \.id) { month in
+            ForEach(months.filter { $0.totalXOF > 0 }, id: \.id) { month in
                 ForEach(parts(month), id: \.series.id) { part in
                     BarMark(
                         x: .value("Mois", date(month.id), unit: .month, calendar: Calendar(identifier: .gregorian)),
@@ -197,15 +203,15 @@ struct MonthlyChart: View {
                 }
             }
         }
-        .chartXScale(domain: date(overview.days.lowerBound.month)...date(nextMonth(overview.lastMonth)))
+        .chartXScale(domain: date(months.first?.id ?? 197001)...date(nextMonth(months.last?.id ?? 197001)))
         .chartYAxis { amountAxis(style, max: maximum) }
-        .chartXAxis { monthAxis(overview.months.count) }
+        .chartXAxis { monthAxis(months.count) }
         .onPlotHover { proxy, point in
             let month = point.flatMap { proxy.value(atX: $0.x, as: Date.self) }.map { Day($0).month }
-            hovered = overview.months.contains { $0.id == month && $0.totalXOF > 0 } ? month : nil
+            hovered = months.contains { $0.id == month && $0.totalXOF > 0 } ? month : nil
         }
         .overlay(alignment: isDetailTrailing ? .topTrailing : .topLeading) {
-            if let month = overview.months.first(where: { $0.id == hovered }) {
+            if let month = months.first(where: { $0.id == hovered }) {
                 ChartDetail(
                     title: monthName(month.id),
                     lines: parts(month).map {
@@ -217,7 +223,7 @@ struct MonthlyChart: View {
     }
 
     private var isDetailTrailing: Bool {
-        (overview.months.firstIndex { $0.id == hovered } ?? 0) < overview.months.count / 2
+        (months.firstIndex { $0.id == hovered } ?? 0) < months.count / 2
     }
 
     private func parts(_ month: Overview.Month) -> [(series: Series, amountXOF: Int64)] {

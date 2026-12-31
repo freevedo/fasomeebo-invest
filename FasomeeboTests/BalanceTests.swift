@@ -41,14 +41,14 @@ struct BalanceTests {
         try spend(350_000, on: project)
         #expect(try balances()?[manager.id] == PersonBalance(receivedXOF: 500_000, spentXOF: 350_000))
         #expect(try balances()?[manager.id]?.heldXOF == 150_000)
-        #expect(try Balances.spent(on: project, all(Expense.self)) == 350_000)
+        #expect(try ProjectHistory(project, all(Expense.self))?.totalXOF == 350_000)
     }
 
     @Test func projectTotalLeavesOutOtherProjects() throws {
         let other = try state.repository.addProject(name: "Boutique", kind: .business, startDay: day)
         try spend(10, on: project)
         try spend(7, on: other)
-        #expect(try Balances.spent(on: project, all(Expense.self)) == 10)
+        #expect(try ProjectHistory(project, all(Expense.self))?.totalXOF == 10)
     }
 
     @Test func archivedPersonStaysListedUntilSettled() throws {
@@ -72,6 +72,6 @@ struct BalanceTests {
         let expense = try #require(try all(Expense.self).first)
         expense.day = 0
         #expect(try balances() == nil)
-        #expect(try Balances.spent(on: project, all(Expense.self)) == nil)
+        #expect(try ProjectHistory(project, all(Expense.self))?.totalXOF == nil)
     }
 }

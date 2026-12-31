@@ -44,8 +44,9 @@ struct ReceiptSection: View {
     }
 }
 
-private struct ReceiptThumbnail: View {
+struct ReceiptThumbnail: View {
     let receipt: Attachment
+    var size = CGSize(width: 36, height: 36)
     @State private var image: CGImage?
 
     var body: some View {
@@ -58,13 +59,17 @@ private struct ReceiptThumbnail: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .frame(width: 36, height: 36)
+        .frame(width: size.width, height: size.height)
+        .background(.quaternary.opacity(image == nil && size.width > 36 ? 0.5 : 0))
         .clipShape(.rect(cornerRadius: 4))
         .accessibilityHidden(true)
         .task(id: receipt.id) {
-            guard receipt.mimeType != "application/pdf",
-                  let source = CGImageSourceCreateWithData(receipt.data as CFData, nil) else { return }
-            image = ReceiptFile.thumbnail(source, maxPixels: 144)
+            guard receipt.mimeType != "application/pdf" else { return }
+            // Twice the size for the screen, and again for a long photo cut to fill the frame.
+            let data = receipt.data, maxPixels = Int(size.width) * 4
+            image = await Task.detached {
+                CGImageSourceCreateWithData(data as CFData, nil).flatMap { ReceiptFile.thumbnail($0, maxPixels: maxPixels) }
+            }.value
         }
     }
 }

@@ -164,7 +164,7 @@ struct OverviewContent: View {
             summary: "Mois le plus élevé\u{00A0}: \(monthName(highest?.id ?? 0)), \(style.spoken(highest?.totalXOF ?? 0))"
         ) {
             if overview.investments.isEmpty { emptyExpenses } else {
-                MonthlyChart(overview: overview, style: style, series: series, seriesID: seriesID).frame(height: 200)
+                MonthlyChart(months: overview.months, style: style, series: series, seriesID: seriesID).frame(height: 200)
             }
         }
     }

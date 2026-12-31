@@ -15,6 +15,13 @@ enum Balances {
     static func byPerson(
         transfers: [TransferEntry], expenses: [ExpenseEntry], ownerID: UUID
     ) -> [UUID: PersonBalance] {
+        var balances = totals(transfers: transfers, expenses: expenses)
+        balances[ownerID] = nil
+        return balances
+    }
+
+    /// The same, owner included: what is held then means nothing for the owner.
+    static func totals(transfers: [TransferEntry], expenses: [ExpenseEntry]) -> [UUID: PersonBalance] {
         var balances: [UUID: PersonBalance] = [:]
         for transfer in transfers {
             if let sender = transfer.senderID { balances[sender, default: .init()].passedOnXOF += transfer.paidXOF }
@@ -23,7 +30,6 @@ enum Balances {
         for expense in expenses {
             if let payer = expense.payerID { balances[payer, default: .init()].spentXOF += expense.amountXOF }
         }
-        balances[ownerID] = nil
         return balances
     }
 

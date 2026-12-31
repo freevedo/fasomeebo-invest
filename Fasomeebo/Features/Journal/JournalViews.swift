@@ -29,7 +29,7 @@ struct JournalList: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             if state.filter.isActive {
                 FilterStrip(
-                    state: state, shownCount: months.reduce(0) { $0 + $1.entries.count },
+                    state: state, shownCount: JournalMonth.count(months),
                     totalCount: transfers.count + expenses.count)
             }
         }
@@ -72,7 +72,7 @@ private struct EntryRow: View {
     }
 
     private var subtitle: String {
-        let day = Day(rawValue: entry.day)?.date.formatted(.dateTime.day().month(.abbreviated))
+        let day = Day(rawValue: entry.day).map(shortDay)
         var parts = [day ?? String(localized: "Date inconnue"), entry.kindLabel]
         if case .expense(let expense) = entry, let payer = expense.payer { parts.append(payer.name) }
         return parts.joined(separator: " · ")
@@ -86,20 +86,7 @@ struct JournalDetail: View {
 
     var body: some View {
         content
-            .toolbar {
-                // Pushes the actions to the trailing edge.
-                ToolbarItem(placement: .primaryAction) { Spacer() }
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Modifier", systemImage: "pencil") { state.sheet = state.entry.map(Sheet.editEntry) }
-                        .labelStyle(.titleAndIcon)
-                        .disabled(state.entry == nil)
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Supprimer…", systemImage: "trash") { state.deletingEntry = state.entry }
-                        .help("Supprimer…")
-                        .disabled(state.entry == nil)
-                }
-            }
+            .toolbar { EntryToolbar(state: state, entry: state.entry) }
             .searchable(
                 text: $state.search, isPresented: $state.isSearching, placement: .toolbar, prompt: "Rechercher")
     }
@@ -127,7 +114,27 @@ struct JournalDetail: View {
     }
 }
 
-private struct EntryDetail: View {
+struct EntryToolbar: ToolbarContent {
+    let state: AppState
+    let entry: JournalEntry?
+
+    var body: some ToolbarContent {
+        // Pushes the actions to the trailing edge.
+        ToolbarItem(placement: .primaryAction) { Spacer() }
+        ToolbarItem(placement: .primaryAction) {
+            Button("Modifier", systemImage: "pencil") { state.sheet = entry.map(Sheet.editEntry) }
+                .labelStyle(.titleAndIcon)
+                .disabled(entry == nil)
+        }
+        ToolbarItem(placement: .primaryAction) {
+            Button("Supprimer…", systemImage: "trash") { state.deletingEntry = entry }
+                .help("Supprimer…")
+                .disabled(entry == nil)
+        }
+    }
+}
+
+struct EntryDetail: View {
     let state: AppState
     let entry: JournalEntry
     @State private var isChoosing = false

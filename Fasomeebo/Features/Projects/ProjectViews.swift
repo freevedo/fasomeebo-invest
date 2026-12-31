@@ -49,48 +49,20 @@ struct ProjectList: View {
 }
 
 struct ProjectDetail: View {
-    let state: AppState
+    @Bindable var state: AppState
     @Query private var projects: [Project]
-    @Query private var expenses: [Expense]
 
     var body: some View {
-        content.toolbar { DetailToolbar(state: state, record: state.project.map(Record.project)) }
+        NavigationStack(path: $state.opened) {
+            content
+                .toolbar { DetailToolbar(state: state, record: state.project.map(Record.project)) }
+                .navigationDestination(for: JournalEntry.self) { OpenedEntry(state: state, entry: $0) }
+        }
     }
 
     @ViewBuilder private var content: some View {
         if let project = state.project {
-            Form {
-                DetailHeader(
-                    name: project.name,
-                    subtitle: project.isArchived ? Text("\(project.kind.label) · Archivé") : Text(project.kind.label))
-                ArchivedSection(
-                    state: state, record: .project(project), title: "Ce projet est archivé",
-                    footer: "Il est masqué de la liste tant que les archives ne sont pas affichées.")
-                Section {
-                    if let spent = Balances.spent(on: project, expenses) {
-                        // Family support is never called invested.
-                        LabeledContent(project.isInvestment ? "Total investi" : "Total dépensé") {
-                            Text(AmountText.full(Money(minor: spent, currency: .xof))).foregroundStyle(.primary)
-                        }
-                        .bold()
-                    } else {
-                        UnreadableTotal()
-                    }
-                }
-                Section {
-                    LabeledContent("Type", value: project.kind.label)
-                    LabeledContent("Statut") {
-                        Text("\(Image(systemName: project.status.symbol)) \(project.status.label)")
-                    }
-                    LabeledContent("Début", value: longDate(project.startDay))
-                    LabeledContent("Lieu", value: project.location ?? String(localized: "Non renseigné"))
-                    LabeledContent("Compte comme investissement") { Text(project.isInvestment ? "Oui" : "Non") }
-                }
-                if let details = project.details {
-                    Section("Détails") { Text(details).textSelection(.enabled) }
-                }
-            }
-            .formStyle(.grouped)
+            ProjectPage(state: state, project: project, colors: ProjectColors(projects)).id(project)
         } else if projects.allSatisfy(\.isArchived), projects.isEmpty || !state.showsArchived {
             EmptyListView(
                 state: state, title: "Aucun projet", symbol: "folder",

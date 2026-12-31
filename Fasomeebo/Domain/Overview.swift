@@ -74,12 +74,17 @@ struct Overview {
             return Point(day: day, addedXOF: added, totalXOF: total)
         }
 
-        let byMonth = Dictionary(grouping: investments, by: \.day.month)
-        months = sequence(first: days.lowerBound.month) { $0 % 100 == 12 ? $0 + 89 : $0 + 1 }
+        months = Self.months(investments, days: days)
+    }
+
+    /// Every month of these days, empty ones included.
+    static func months(_ expenses: [ExpenseEntry], days: ClosedRange<Day>) -> [Month] {
+        let byMonth = Dictionary(grouping: expenses, by: \.day.month)
+        return sequence(first: days.lowerBound.month) { $0 % 100 == 12 ? $0 + 89 : $0 + 1 }
             .prefix { $0 <= days.upperBound.month }
             .map { month in
                 let entries = byMonth[month] ?? []
-                return Month(id: month, totalXOF: Balances.spent(entries), projects: Self.shares(entries, by: \.projectID))
+                return Month(id: month, totalXOF: Balances.spent(entries), projects: shares(entries, by: \.projectID))
             }
     }
 
