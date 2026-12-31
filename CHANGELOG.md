@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v0.8.0 (2026-12-31)
+
+### Features
+
+- Add the project and person pages ([#9](https://github.com/freevedo/fasomeebo-invest/pull/9),
+  [`4792a55`](https://github.com/freevedo/fasomeebo-invest/commit/4792a55cc2e2c2bd5c6296347bf33565c39107fc))
+
+
 ## v0.7.0 (2026-12-30)
 
 ### Features
