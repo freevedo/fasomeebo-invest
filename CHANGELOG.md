@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.9.0 (2026-12-31)
+
+### Features
+
+- Add the money flow chart and the app icon
+  ([#10](https://github.com/freevedo/fasomeebo-invest/pull/10),
+  [`3b93e9d`](https://github.com/freevedo/fasomeebo-invest/commit/3b93e9d9eb30359d17cdf56999996dd6ce4bdaf0))
+
+
 ## v0.8.0 (2026-12-31)
 
 ### Features
